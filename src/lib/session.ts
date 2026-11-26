@@ -11,7 +11,7 @@ function secretKey() {
 
 export type SessionPayload = {
   userId: string;
-  role: string;
+  role: string; 
 };
 
 export async function createSession(payload: SessionPayload) {
@@ -21,23 +21,36 @@ export async function createSession(payload: SessionPayload) {
     .setExpirationTime(`${MAX_AGE_SECONDS}s`)
     .sign(secretKey());
 
-  const jar = await cookies();
-  jar.set(COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: MAX_AGE_SECONDS,
-  });
+  try {
+    const jar = await cookies();
+    jar.set(COOKIE_NAME, token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: MAX_AGE_SECONDS,
+    });
+  } catch {
+    // In test environments outside Next.js request context
+  }
 }
 
 export async function destroySession() {
-  const jar = await cookies();
-  jar.delete(COOKIE_NAME);
+  try {
+    const jar = await cookies();
+    jar.delete(COOKIE_NAME);
+  } catch {
+    // In test environments outside Next.js request context
+  }
 }
 
 export async function readSession(): Promise<SessionPayload | null> {
-  const jar = await cookies();
+  let jar;
+  try {
+    jar = await cookies();
+  } catch {
+    return null;
+  }
   const token = jar.get(COOKIE_NAME)?.value;
   if (!token) return null;
 

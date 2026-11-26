@@ -11,10 +11,12 @@ Students upload their lecture notes, ask questions about difficult concepts, and
 | Module | Status |
 | --- | --- |
 | Registration, login, role-based access (student / lecturer / admin) | Done |
+| Unique student registration number validation & duplicate prevention | Done |
+| Student self-service course selection and enrolment management | Done |
 | Student dashboard with courses, materials, progress and next sessions | Done |
 | Lecture material upload (PDF / TXT / Markdown) with text extraction and indexing | Done |
 | Retrieval-augmented AI study assistant with source citations | Done |
-| AI lecture-note summarisation | Done |
+| AI lecture-note summarisation & downloadable academic PDF notes | Done |
 | AI quiz generator with marking, explanations and per-question review | Done |
 | Study planner with auto-scheduled sessions and completion tracking | Done |
 | Progress tracking: score history, per-course performance, topic mastery | Done |
@@ -126,6 +128,18 @@ If no relevant material is found, the assistant says so rather than inventing an
 4. On submission the answers are marked on the server. Every topic the student missed becomes a **recommendation**; a topic answered correctly closes any open recommendation for that topic.
 5. The planner can then build a schedule around those weak topics, and the progress page charts score history and topic mastery from the same records.
 
+### Course enrolment and student registration
+1. Student registration validates the uniqueness of the student registration number (`regNumber`) both on the server and at the database level (`User_regNumber_key`).
+2. Newly registered students start with zero enrolled courses and are guided to the course selection page (`/courses/select`).
+3. Students choose the courses available under their registered programme (e.g. BBICT or Computer Science).
+4. The dashboard reflects the student's chosen courses, and students can update their selections at any time through the "Manage courses" option.
+5. Strict course-based access control ensures students can only upload notes and chat with the AI coach for courses in which they are enrolled.
+
+### Summarised notes and PDF export
+1. Generated AI summaries can be exported as a publication-ready academic PDF directly in the browser using `jspdf`.
+2. The generated PDF includes the university header, document title, course code and name, generation date, hierarchical headings, bullet points, and multi-page pagination with running headers and footers ("Page X of Y").
+3. The PDF is produced directly from the displayed summary without repeating AI API calls.
+
 ---
 
 ## Project structure
@@ -180,6 +194,7 @@ src/
 | `npm run dev` | Start the development server |
 | `npm run build` | Production build |
 | `npm run typecheck` | TypeScript check without emitting |
+| `npm test` | Run automated test suite (PDF summary, course selection, unique reg numbers) |
 | `npm run db:push` | Apply the Prisma schema to the database |
 | `npm run db:seed` | Reload demo data (clears existing rows) |
 | `npm run db:reset` | Recreate the database from scratch and seed |

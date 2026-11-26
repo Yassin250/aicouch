@@ -18,6 +18,7 @@ import {
   DeleteMaterialButton,
   SummarizeButton,
 } from "@/components/material-actions";
+import { DownloadSummaryPdfButton } from "@/components/download-summary-pdf-button";
 import { ImproveNotesButton } from "@/components/improve-notes-button";
 import { QuizGeneratorDialog } from "@/components/quiz-generator-dialog";
 import { formatDate, formatFileSize } from "@/lib/utils";
@@ -158,15 +159,45 @@ export default async function MaterialPage({
                   AI summary
                 </h2>
               </div>
-              <SummarizeButton
-                documentId={document.id}
-                label={document.summary ? "Regenerate" : "Summarise with AI"}
-              />
+              <div className="flex flex-wrap items-center gap-2">
+                {document.summary ? (
+                  <DownloadSummaryPdfButton
+                    documentTitle={document.title}
+                    courseCode={document.course.code}
+                    courseTitle={document.course.title}
+                    programmeName={document.course.programme.name}
+                    summaryDate={document.updatedAt || document.createdAt}
+                    summaryContent={document.summary}
+                    fileName={document.fileName}
+                  />
+                ) : null}
+                <SummarizeButton
+                  documentId={document.id}
+                  label={document.summary ? "Regenerate" : "Summarise with AI"}
+                />
+              </div>
             </div>
 
             <div className="px-4 py-4">
               {document.summary ? (
-                <Markdown content={document.summary} />
+                <>
+                  <Markdown content={document.summary} />
+                  <div className="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-[12px] text-muted">
+                    <span>
+                      Clean academic layout suitable for revision and printing.
+                    </span>
+                    <DownloadSummaryPdfButton
+                      documentTitle={document.title}
+                      courseCode={document.course.code}
+                      courseTitle={document.course.title}
+                      programmeName={document.course.programme.name}
+                      summaryDate={document.updatedAt || document.createdAt}
+                      summaryContent={document.summary}
+                      fileName={document.fileName}
+                      variant="secondary"
+                    />
+                  </div>
+                </>
               ) : (
                 <div className="py-6 text-center">
                   <p className="text-[13px] font-medium text-ink">

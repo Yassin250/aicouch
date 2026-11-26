@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"></head>
+<body>
+<div id="canvas">
+  <div class="title">Figure 4.1: System Context Diagram of the AI Study Coach App</div>
+  <div class="subtitle">External entities, the system boundary and the data exchanged</div>
+  <svg width="1380" height="690" viewBox="0 60 1380 690">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/>
+      </marker>
+    </defs>
+
+    <!-- system boundary -->
+    <rect x="430" y="150" width="520" height="470" fill="none" stroke="#000" stroke-width="2.2" stroke-dasharray="9 6"/>
+    <rect x="560" y="126" width="260" height="36" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="690" y="150" text-anchor="middle" class="lbl bold">AI Study Coach App</text>
+
+    <!-- central component stack -->
+    <rect x="500" y="185" width="380" height="62" fill="#e9e9e9" stroke="#000" stroke-width="1.4"/>
+    <text x="690" y="211" text-anchor="middle" class="lbl bold">Student Learning Portal</text>
+    <text x="690" y="233" text-anchor="middle" class="smol">dashboard · materials · assistant · quizzes · planner · progress</text>
+
+    <rect x="500" y="265" width="380" height="56" fill="#f4f4f4" stroke="#000" stroke-width="1.4"/>
+    <text x="690" y="287" text-anchor="middle" class="lbl bold">AI Study Coach Engine</text>
+    <text x="690" y="308" text-anchor="middle" class="smol">retrieval · tutoring · summary · quiz generation</text>
+
+    <rect x="500" y="339" width="380" height="52" fill="#fff" stroke="#000" stroke-width="1.4"/>
+    <text x="690" y="360" text-anchor="middle" class="lbl bold">Administration Module</text>
+    <text x="690" y="380" text-anchor="middle" class="smol">accounts · programmes · courses · monitoring</text>
+
+    <rect x="500" y="409" width="380" height="52" fill="#e9e9e9" stroke="#000" stroke-width="1.4"/>
+    <text x="690" y="430" text-anchor="middle" class="lbl bold">Document Processing Service</text>
+    <text x="690" y="450" text-anchor="middle" class="smol">extraction · chunking · indexing · embedding</text>
+
+    <rect x="500" y="479" width="380" height="52" fill="#fff" stroke="#000" stroke-width="1.4"/>
+    <text x="690" y="500" text-anchor="middle" class="lbl bold">Study-Coach Database</text>
+    <text x="690" y="520" text-anchor="middle" class="smol">PostgreSQL 17 · 16 relations</text>
+
+    <line x1="690" y1="247" x2="690" y2="265" stroke="#000" stroke-width="1.2"/>
+    <line x1="690" y1="321" x2="690" y2="339" stroke="#000" stroke-width="1.2"/>
+    <line x1="690" y1="391" x2="690" y2="409" stroke="#000" stroke-width="1.2"/>
+    <line x1="690" y1="461" x2="690" y2="479" stroke="#000" stroke-width="1.2"/>
+
+    <!-- STUDENT -->
+    <rect x="60" y="250" width="180" height="66" fill="#fff" stroke="#000" stroke-width="2"/>
+    <rect x="60" y="250" width="180" height="19" fill="#dcdcdc" stroke="#000" stroke-width="2"/>
+    <text x="150" y="264" text-anchor="middle" class="tiny bold">EXTERNAL ENTITY</text>
+    <text x="150" y="290" text-anchor="middle" class="lbl bold">Student</text>
+    <text x="150" y="307" text-anchor="middle" class="tiny">BBICT / Computer Science</text>
+
+    <line x1="240" y1="270" x2="430" y2="270" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="335" y="243" text-anchor="middle" class="tiny">sign-in, uploads, questions,</text>
+    <text x="335" y="258" text-anchor="middle" class="tiny">answers, plans, deadlines</text>
+
+    <line x1="430" y1="298" x2="240" y2="298" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="335" y="318" text-anchor="middle" class="tiny">cited answers, summaries, quizzes,</text>
+    <text x="335" y="332" text-anchor="middle" class="tiny">progress, recommendations</text>
+
+    <line x1="430" y1="352" x2="240" y2="352" stroke="#000" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+    <text x="335" y="368" text-anchor="middle" class="tiny">original file for viewing</text>
+
+    <!-- ADMIN -->
+    <rect x="60" y="455" width="180" height="66" fill="#fff" stroke="#000" stroke-width="2"/>
+    <rect x="60" y="455" width="180" height="19" fill="#dcdcdc" stroke="#000" stroke-width="2"/>
+    <text x="150" y="469" text-anchor="middle" class="tiny bold">EXTERNAL ENTITY</text>
+    <text x="150" y="495" text-anchor="middle" class="lbl bold">Administrator</text>
+    <text x="150" y="512" text-anchor="middle" class="tiny">academic &amp; ICT staff</text>
+
+    <line x1="240" y1="475" x2="430" y2="475" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="335" y="452" text-anchor="middle" class="tiny">account, programme and course</text>
+    <text x="335" y="466" text-anchor="middle" class="tiny">records; enrolment changes</text>
+
+    <line x1="430" y1="503" x2="240" y2="503" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="335" y="521" text-anchor="middle" class="tiny">usage statistics, audit</text>
+    <text x="335" y="535" text-anchor="middle" class="tiny">trail and error reports</text>
+
+    <!-- AI PROVIDER -->
+    <rect x="1120" y="215" width="200" height="66" fill="#fff" stroke="#000" stroke-width="2"/>
+    <rect x="1120" y="215" width="200" height="19" fill="#dcdcdc" stroke="#000" stroke-width="2"/>
+    <text x="1220" y="229" text-anchor="middle" class="tiny bold">EXTERNAL ENTITY</text>
+    <text x="1220" y="255" text-anchor="middle" class="lbl bold">AI Language Model</text>
+    <text x="1220" y="272" text-anchor="middle" class="tiny">cloud provider or local server</text>
+
+    <line x1="950" y1="235" x2="1120" y2="235" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="1035" y="225" text-anchor="middle" class="tiny">prompt and retrieved passages</text>
+
+    <line x1="1120" y1="263" x2="950" y2="263" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="1035" y="281" text-anchor="middle" class="tiny">generated text and vectors</text>
+
+    <!-- FILE STORAGE -->
+    <rect x="1120" y="430" width="200" height="66" fill="#fff" stroke="#000" stroke-width="2"/>
+    <rect x="1120" y="430" width="200" height="19" fill="#dcdcdc" stroke="#000" stroke-width="2"/>
+    <text x="1220" y="444" text-anchor="middle" class="tiny bold">EXTERNAL ENTITY</text>
+    <text x="1220" y="470" text-anchor="middle" class="lbl bold">File Storage</text>
+    <text x="1220" y="487" text-anchor="middle" class="tiny">storage/uploads</text>
+
+    <line x1="950" y1="450" x2="1120" y2="450" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="1035" y="440" text-anchor="middle" class="tiny">original uploaded file</text>
+
+    <line x1="1120" y1="478" x2="950" y2="478" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="1035" y="496" text-anchor="middle" class="tiny">file for download</text>
+
+    <!-- SOURCE MATERIAL -->
+    <rect x="470" y="690" width="440" height="80" fill="#fff" stroke="#000" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="690" y="716" text-anchor="middle" class="lbl bold">Course notes and handouts</text>
+    <text x="690" y="737" text-anchor="middle" class="smol">PDF · DOCX · PPTX · TXT / MD · images of handwritten notes</text>
+    <text x="690" y="756" text-anchor="middle" class="tiny">uploaded through the student portal, then indexed for retrieval</text>
+    <line x1="690" y1="690" x2="690" y2="620" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="702" y="660" class="tiny">source material</text>
+
+    <!-- LEGEND -->
+    <rect x="60" y="640" width="330" height="130" fill="none" stroke="#999" stroke-width="1"/>
+    <text x="74" y="663" class="smol bold">Legend</text>
+    <rect x="74" y="676" width="44" height="20" fill="#fff" stroke="#000" stroke-width="2"/>
+    <text x="128" y="691" class="smol">External entity</text>
+    <rect x="74" y="704" width="44" height="20" fill="#e9e9e9" stroke="#000" stroke-width="1.4"/>
+    <text x="128" y="719" class="smol">System component</text>
+    <line x1="74" y1="738" x2="118" y2="738" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="128" y="743" class="smol">Data flow</text>
+    <rect x="210" y="676" width="44" height="20" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="264" y="691" class="smol">System boundary</text>
+  </svg>
+</div>
+</body></html>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"></head>
+<body>
+<div id="canvas">
+  <div class="title">Figure 4.2: Level 0 Data Flow Diagram of the AI Study Coach App</div>
+  <div class="subtitle">Numbered processes, data stores and the flows that connect them</div>
+  <svg width="1500" height="1010" viewBox="0 0 1500 1010">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/>
+      </marker>
+    </defs>
+
+    <!-- ================= EXTERNAL ENTITIES ================= -->
+    <g>
+      <rect x="16" y="300" width="128" height="62" fill="#fff" stroke="#000" stroke-width="2"/>
+      <rect x="16" y="300" width="128" height="18" fill="#dcdcdc" stroke="#000" stroke-width="2"/>
+      <text x="80" y="313" text-anchor="middle" class="tiny bold">EXTERNAL ENTITY</text>
+      <text x="80" y="335" text-anchor="middle" class="lbl bold">Student</text>
+      <text x="80" y="352" text-anchor="middle" class="tiny">E1</text>
+    </g>
+    <g>
+      <rect x="16" y="700" width="128" height="62" fill="#fff" stroke="#000" stroke-width="2"/>
+      <rect x="16" y="700" width="128" height="18" fill="#dcdcdc" stroke="#000" stroke-width="2"/>
+      <text x="80" y="713" text-anchor="middle" class="tiny bold">EXTERNAL ENTITY</text>
+      <text x="80" y="735" text-anchor="middle" class="lbl bold">Administrator</text>
+      <text x="80" y="752" text-anchor="middle" class="tiny">E2</text>
+    </g>
+    <g>
+      <rect x="1330" y="470" width="150" height="62" fill="#fff" stroke="#000" stroke-width="2"/>
+      <rect x="1330" y="470" width="150" height="18" fill="#dcdcdc" stroke="#000" stroke-width="2"/>
+      <text x="1405" y="483" text-anchor="middle" class="tiny bold">EXTERNAL ENTITY</text>
+      <text x="1405" y="505" text-anchor="middle" class="lbl bold">AI Language Model</text>
+      <text x="1405" y="522" text-anchor="middle" class="tiny">E3</text>
+    </g>
+
+    <!-- ================= DATA STORES ================= -->
+    <g>
+      <rect x="290" y="18" width="196" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <rect x="290" y="18" width="30" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.5"/>
+      <text x="305" y="38" text-anchor="middle" class="smol bold">D1</text>
+      <text x="398" y="38" text-anchor="middle" class="smol">User</text>
+
+      <rect x="290" y="62" width="196" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <rect x="290" y="62" width="30" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.5"/>
+      <text x="305" y="82" text-anchor="middle" class="smol bold">D9</text>
+      <text x="398" y="82" text-anchor="middle" class="smol">Programme, Course, Enrollment</text>
+
+      <rect x="830" y="18" width="196" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <rect x="830" y="18" width="30" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.5"/>
+      <text x="845" y="38" text-anchor="middle" class="smol bold">D2</text>
+      <text x="938" y="38" text-anchor="middle" class="smol">Document, DocumentChunk</text>
+
+      <rect x="1080" y="18" width="210" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <rect x="1080" y="18" width="30" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.5"/>
+      <text x="1095" y="38" text-anchor="middle" class="smol bold">D3</text>
+      <text x="1188" y="38" text-anchor="middle" class="smol">ChatSession, ChatMessage</text>
+
+      <rect x="560" y="300" width="210" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <rect x="560" y="300" width="30" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.5"/>
+      <text x="575" y="320" text-anchor="middle" class="smol bold">D4</text>
+      <text x="675" y="320" text-anchor="middle" class="smol">Quiz, Question, QuizAttempt</text>
+
+      <rect x="830" y="610" width="196" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <rect x="830" y="610" width="30" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.5"/>
+      <text x="845" y="630" text-anchor="middle" class="smol bold">D5</text>
+      <text x="938" y="630" text-anchor="middle" class="smol">StudyPlan, StudyActivity</text>
+
+      <rect x="560" y="610" width="196" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <rect x="560" y="610" width="30" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.5"/>
+      <text x="575" y="630" text-anchor="middle" class="smol bold">D6</text>
+      <text x="658" y="630" text-anchor="middle" class="smol">Recommendation</text>
+
+      <rect x="1080" y="610" width="196" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <rect x="1080" y="610" width="30" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.5"/>
+      <text x="1095" y="630" text-anchor="middle" class="smol bold">D7</text>
+      <text x="1178" y="630" text-anchor="middle" class="smol">Deadline</text>
+
+      <rect x="1080" y="930" width="196" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <rect x="1080" y="930" width="30" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.5"/>
+      <text x="1095" y="950" text-anchor="middle" class="smol bold">D8</text>
+      <text x="1178" y="950" text-anchor="middle" class="smol">SystemEvent</text>
+    </g>
+
+    <!-- ================= PROCESSES ================= -->
+    <g>
+      <rect x="330" y="120" width="200" height="106" rx="5" fill="#e9e9e9" stroke="#000" stroke-width="1.8"/>
+      <text x="430" y="143" text-anchor="middle" class="smol">1.0</text>
+      <text x="430" y="168" text-anchor="middle" class="lbl bold">Manage Accounts</text>
+      <text x="430" y="189" text-anchor="middle" class="tiny">register · sign in · sessions</text>
+      <text x="430" y="206" text-anchor="middle" class="tiny">roles · deactivation</text>
+
+      <rect x="830" y="120" width="200" height="106" rx="5" fill="#e9e9e9" stroke="#000" stroke-width="1.8"/>
+      <text x="930" y="143" text-anchor="middle" class="smol">2.0</text>
+      <text x="930" y="168" text-anchor="middle" class="lbl bold">Process Study Material</text>
+      <text x="930" y="189" text-anchor="middle" class="tiny">extract text · split chunks</text>
+      <text x="930" y="206" text-anchor="middle" class="tiny">embed · summarise</text>
+
+      <rect x="830" y="280" width="200" height="106" rx="5" fill="#e9e9e9" stroke="#000" stroke-width="1.8"/>
+      <text x="930" y="303" text-anchor="middle" class="smol">3.0</text>
+      <text x="930" y="328" text-anchor="middle" class="lbl bold">Answer Study Question</text>
+      <text x="930" y="349" text-anchor="middle" class="tiny">retrieve passages</text>
+      <text x="930" y="366" text-anchor="middle" class="tiny">prompt model · cite sources</text>
+
+      <rect x="330" y="440" width="200" height="106" rx="5" fill="#e9e9e9" stroke="#000" stroke-width="1.8"/>
+      <text x="430" y="463" text-anchor="middle" class="smol">4.0</text>
+      <text x="430" y="488" text-anchor="middle" class="lbl bold">Generate and Mark</text>
+      <text x="430" y="506" text-anchor="middle" class="lbl bold">Quiz</text>
+      <text x="430" y="528" text-anchor="middle" class="tiny">build questions · score · recommend</text>
+
+      <rect x="330" y="680" width="200" height="106" rx="5" fill="#e9e9e9" stroke="#000" stroke-width="1.8"/>
+      <text x="430" y="703" text-anchor="middle" class="smol">5.0</text>
+      <text x="430" y="728" text-anchor="middle" class="lbl bold">Plan Study and Track</text>
+      <text x="430" y="749" text-anchor="middle" class="tiny">schedule · complete sessions</text>
+      <text x="430" y="766" text-anchor="middle" class="tiny">deadlines · progress</text>
+
+      <rect x="1080" y="280" width="200" height="106" rx="5" fill="#e9e9e9" stroke="#000" stroke-width="1.8"/>
+      <text x="1180" y="303" text-anchor="middle" class="smol">6.0</text>
+      <text x="1180" y="328" text-anchor="middle" class="lbl bold">Administer Academic</text>
+      <text x="1180" y="346" text-anchor="middle" class="lbl bold">Structure</text>
+      <text x="1180" y="368" text-anchor="middle" class="tiny">programmes · courses · enrolments</text>
+
+      <rect x="830" y="860" width="200" height="100" rx="5" fill="#e9e9e9" stroke="#000" stroke-width="1.8"/>
+      <text x="930" y="883" text-anchor="middle" class="smol">7.0</text>
+      <text x="930" y="908" text-anchor="middle" class="lbl bold">Monitor and Audit</text>
+      <text x="930" y="929" text-anchor="middle" class="tiny">usage counters · error trail</text>
+      <text x="930" y="946" text-anchor="middle" class="tiny">administrator reports</text>
+    </g>
+
+    <!-- ================= STUDENT FLOWS ================= -->
+    <!-- E1 -> 1.0 : sign-in  -->
+    <line x1="144" y1="312" x2="240" y2="312" stroke="#000" stroke-width="1.5"/>
+    <line x1="240" y1="312" x2="240" y2="160" stroke="#000" stroke-width="1.5"/>
+    <line x1="240" y1="160" x2="330" y2="160" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="250" y="240" text-anchor="start" class="tiny">sign-up details,</text>
+    <text x="250" y="253" text-anchor="start" class="tiny">credentials</text>
+
+    <!-- 1.0 -> E1 : session -->
+    <line x1="330" y1="200" x2="214" y2="200" stroke="#000" stroke-width="1.5"/>
+    <line x1="214" y1="200" x2="214" y2="330" stroke="#000" stroke-width="1.5"/>
+    <line x1="214" y1="330" x2="144" y2="330" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="206" y="285" text-anchor="end" class="tiny">session cookie,</text>
+    <text x="206" y="298" text-anchor="end" class="tiny">sign-in result</text>
+
+    <!-- 1.0 -> D1 -->
+    <line x1="430" y1="120" x2="430" y2="33" stroke="#000" stroke-width="1.5"/>
+    <line x1="430" y1="33" x2="486" y2="33" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="442" y="100" text-anchor="start" class="tiny">account record</text>
+
+    <!-- E1 -> 2.0 (upload) -->
+    <line x1="144" y1="348" x2="170" y2="348" stroke="#000" stroke-width="1.5"/>
+    <line x1="170" y1="348" x2="170" y2="175" stroke="#000" stroke-width="1.5"/>
+    <line x1="170" y1="175" x2="830" y2="175" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="620" y="168" text-anchor="middle" class="tiny">study material file, title, course</text>
+
+    <!-- 2.0 -> D2 -->
+    <line x1="930" y1="120" x2="930" y2="48" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="942" y="95" text-anchor="start" class="tiny">text, chunks, vectors</text>
+
+    <!-- 2.0 -> E3 (embedding request) -->
+    <line x1="1030" y1="160" x2="1060" y2="160" stroke="#000" stroke-width="1.5"/>
+    <line x1="1060" y1="160" x2="1060" y2="110" stroke="#000" stroke-width="1.5"/>
+    <line x1="1060" y1="110" x2="1405" y2="110" stroke="#000" stroke-width="1.5"/>
+    <line x1="1405" y1="110" x2="1405" y2="470" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="1240" y="102" text-anchor="middle" class="tiny">chunk text for embedding</text>
+
+    <!-- E1 -> 3.0 (question) -->
+    <line x1="144" y1="365" x2="160" y2="365" stroke="#000" stroke-width="1.5"/>
+    <line x1="160" y1="365" x2="160" y2="430" stroke="#000" stroke-width="1.5"/>
+    <line x1="160" y1="430" x2="160" y2="432" stroke="#000" stroke-width="1.5"/>
+    <line x1="160" y1="432" x2="160" y2="240" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="160" y1="432" x2="810" y2="432" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="160" y1="400" x2="182" y2="400" stroke="#000" stroke-width="1.5"/>
+    <line x1="182" y1="400" x2="182" y2="400" stroke="#000" stroke-width="1.5"/>
+    <text x="0" y="0" class="tiny"></text>
+
+    <!-- E1 -> 3.0 routed under processes -->
+    <line x1="144" y1="382" x2="196" y2="382" stroke="#000" stroke-width="1.5"/>
+    <line x1="196" y1="382" x2="196" y2="590" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="196" y1="386" x2="196" y2="386" stroke="#000" stroke-width="1.5"/>
+    <line x1="196" y1="386" x2="196" y2="330" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="196" y1="386" x2="196" y2="690" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+
+    <!-- D2 -> 3.0 (retrieved passages) -->
+    <line x1="830" y1="48" x2="810" y2="48" stroke="#000" stroke-width="1.5"/>
+    <line x1="810" y1="48" x2="810" y2="255" stroke="#000" stroke-width="1.5"/>
+    <line x1="810" y1="255" x2="830" y2="255" stroke="#000" stroke-width="1.5"/>
+    <line x1="810" y1="255" x2="810" y2="300" stroke="#000" stroke-width="1.5"/>
+    <line x1="810" y1="300" x2="830" y2="300" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="802" y="215" text-anchor="end" class="tiny">retrieved passages</text>
+
+    <!-- 3.0 -> E3 (prompt) -->
+    <line x1="1030" y1="300" x2="1050" y2="300" stroke="#000" stroke-width="1.5"/>
+    <line x1="1050" y1="300" x2="1050" y2="240" stroke="#000" stroke-width="1.5"/>
+    <line x1="1050" y1="240" x2="1425" y2="240" stroke="#000" stroke-width="1.5"/>
+    <line x1="1425" y1="240" x2="1425" y2="470" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="1240" y="232" text-anchor="middle" class="tiny">grounded prompt (question and passages)</text>
+
+    <!-- E3 -> 3.0 (explanation) -->
+    <line x1="1330" y1="500" x2="1160" y2="500" stroke="#000" stroke-width="1.5"/>
+    <line x1="1160" y1="500" x2="1160" y2="420" stroke="#000" stroke-width="1.5"/>
+    <line x1="1160" y1="420" x2="1050" y2="420" stroke="#000" stroke-width="1.5"/>
+    <line x1="1050" y1="420" x2="1050" y2="360" stroke="#000" stroke-width="1.5"/>
+    <line x1="1050" y1="360" x2="1030" y2="360" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="1210" y="412" text-anchor="middle" class="tiny">generated explanation</text>
+
+    <!-- 3.0 -> D3 -->
+    <line x1="1030" y1="340" x2="1100" y2="340" stroke="#000" stroke-width="1.5"/>
+    <line x1="1100" y1="340" x2="1100" y2="48" stroke="#000" stroke-width="1.5"/>
+    <line x1="1100" y1="48" x2="1080" y2="48" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="1112" y="200" text-anchor="start" class="tiny">conversation</text>
+    <text x="1112" y="213" text-anchor="start" class="tiny">messages</text>
+
+    <!-- 3.0 -> E1 (answer) -->
+    <line x1="830" y1="380" x2="250" y2="380" stroke="#000" stroke-width="1.5"/>
+    <line x1="250" y1="380" x2="250" y2="480" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="250" y1="380" x2="250" y2="380" stroke="#000" stroke-width="1.5"/>
+    <text x="0" y="0" class="tiny"></text>
+
+    <!-- E1 -> 4.0 (quiz request) -->
+    <line x1="144" y1="300" x2="152" y2="300" stroke="#000" stroke-width="1.5"/>
+    <line x1="152" y1="300" x2="152" y2="285" stroke="#000" stroke-width="1.5"/>
+    <line x1="152" y1="285" x2="152" y2="560" stroke="#000" stroke-width="1.5"/>
+    <line x1="152" y1="560" x2="330" y2="560" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="162" y="520" text-anchor="start" class="tiny">quiz request,</text>
+    <text x="162" y="533" text-anchor="start" class="tiny">selected answers</text>
+
+    <!-- 4.0 -> E1 (quiz result) -->
+    <line x1="330" y1="525" x2="228" y2="525" stroke="#000" stroke-width="1.5"/>
+    <line x1="228" y1="525" x2="228" y2="490" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="228" y1="525" x2="228" y2="440" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="228" y1="525" x2="228" y2="362" stroke="#000" stroke-width="1.5"/>
+    <line x1="228" y1="362" x2="144" y2="362" stroke="#000" stroke-width="1.5" marker-end="url(#ar)" stroke-opacity="0"/>
+    <text x="0" y="0" class="tiny"></text>
+
+    <!-- 4.0 -> D4 -->
+    <line x1="530" y1="450" x2="545" y2="450" stroke="#000" stroke-width="1.5"/>
+    <line x1="545" y1="450" x2="545" y2="315" stroke="#000" stroke-width="1.5"/>
+    <line x1="545" y1="315" x2="560" y2="315" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="537" y="400" text-anchor="end" class="tiny">questions, answers, score</text>
+
+    <!-- 4.0 -> D6 -->
+    <line x1="430" y1="546" x2="430" y2="610" stroke="#000" stroke-width="1.5"/>
+    <line x1="430" y1="610" x2="560" y2="610" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="442" y="596" text-anchor="start" class="tiny">missed topics</text>
+
+    <!-- D6 -> 5.0 -->
+    <line x1="560" y1="640" x2="490" y2="640" stroke="#000" stroke-width="1.5"/>
+    <line x1="490" y1="640" x2="490" y2="733" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="560" y1="625" x2="520" y2="625" stroke="#000" stroke-width="1.5"/>
+    <line x1="520" y1="625" x2="520" y2="760" stroke="#000" stroke-width="1.5"/>
+    <line x1="520" y1="760" x2="530" y2="760" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="512" y="700" text-anchor="end" class="tiny">weak topics</text>
+
+    <!-- D4 -> 5.0 (attempt history) -->
+    <line x1="560" y1="320" x2="540" y2="320" stroke="#000" stroke-width="1.5"/>
+    <line x1="540" y1="320" x2="540" y2="250" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="560" y1="330" x2="500" y2="330" stroke="#000" stroke-width="1.5"/>
+    <line x1="500" y1="330" x2="500" y2="710" stroke="#000" stroke-width="1.5"/>
+    <line x1="500" y1="710" x2="330" y2="710" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="492" y="660" text-anchor="end" class="tiny">attempt history</text>
+
+    <!-- 5.0 <-> D5 -->
+    <line x1="470" y1="680" x2="470" y2="625" stroke="#000" stroke-width="1.5"/>
+    <line x1="470" y1="625" x2="830" y2="625" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="530" y1="690" x2="830" y2="690" stroke="#000" stroke-width="1.5"/>
+    <line x1="830" y1="690" x2="830" y2="630" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="700" y="683" text-anchor="middle" class="tiny">sessions and completion status</text>
+
+    <!-- 5.0 <-> D7 -->
+    <line x1="530" y1="720" x2="1080" y2="720" stroke="#000" stroke-width="1.5"/>
+    <line x1="1080" y1="720" x2="1080" y2="640" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="800" y="713" text-anchor="middle" class="tiny">deadlines</text>
+
+    <!-- 5.0 -> E1 -->
+    <line x1="330" y1="750" x2="240" y2="750" stroke="#000" stroke-width="1.5"/>
+    <line x1="240" y1="750" x2="240" y2="373" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="330" y1="735" x2="205" y2="735" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="330" y1="765" x2="188" y2="765" stroke="#000" stroke-width="1.5"/>
+    <line x1="188" y1="765" x2="188" y2="372" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="188" y1="765" x2="188" y2="700" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="188" y1="765" x2="188" y2="372" stroke="#000" stroke-width="1.5"/>
+    <line x1="188" y1="372" x2="144" y2="372" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+
+    <!-- 6.0 <-> D9 -->
+    <line x1="1180" y1="280" x2="1180" y2="95" stroke="#000" stroke-width="1.5"/>
+    <line x1="1180" y1="95" x2="486" y2="95" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="700" y="87" text-anchor="middle" class="tiny">programmes and courses</text>
+
+    <!-- 6.0 <-> D1 -->
+    <line x1="1280" y1="300" x2="1300" y2="300" stroke="#000" stroke-width="1.5"/>
+    <line x1="1300" y1="300" x2="1300" y2="70" stroke="#000" stroke-width="1.5"/>
+    <line x1="1300" y1="70" x2="430" y2="70" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="1300" y1="72" x2="486" y2="72" stroke="#000" stroke-width="1.5"/>
+    <line x1="486" y1="72" x2="486" y2="60" stroke="#000" stroke-width="1.5" marker-end="url(#ar)" stroke-opacity="0"/>
+    <text x="0" y="0" class="tiny"></text>
+
+    <!-- E2 -> 6.0 -->
+    <line x1="144" y1="720" x2="270" y2="720" stroke="#000" stroke-width="1.5"/>
+    <line x1="270" y1="720" x2="270" y2="210" stroke="#000" stroke-width="1.5"/>
+    <line x1="270" y1="210" x2="1180" y2="210" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="270" y1="212" x2="1180" y2="212" stroke="#000" stroke-width="0"/>
+    <line x1="270" y1="210" x2="1180" y2="210" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="270" y1="212" x2="1130" y2="212" stroke="#000" stroke-width="0"/>
+    <text x="0" y="0" class="tiny"></text>
+
+    <!-- E2 -> 6.0 (route along y=130 to process top) -->
+    <line x1="144" y1="744" x2="258" y2="744" stroke="#000" stroke-width="1.5"/>
+    <line x1="258" y1="744" x2="258" y2="130" stroke="#000" stroke-width="1.5"/>
+    <line x1="258" y1="130" x2="1180" y2="130" stroke="#000" stroke-width="1.5"/>
+    <line x1="1180" y1="130" x2="1180" y2="280" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="700" y="122" text-anchor="middle" class="tiny">account, role and enrolment changes</text>
+
+    <!-- 6.0 -> E2 -->
+    <line x1="1080" y1="355" x2="300" y2="355" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="1180" y1="386" x2="1180" y2="400" stroke="#000" stroke-width="1.5"/>
+    <line x1="1180" y1="400" x2="330" y2="400" stroke="#000" stroke-width="1.5"/>
+    <text x="0" y="0" class="tiny"></text>
+
+    <!-- 7.0 -> D8 -->
+    <line x1="930" y1="960" x2="930" y2="985" stroke="#000" stroke-width="1.5"/>
+    <line x1="930" y1="985" x2="1080" y2="985" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="930" y1="960" x2="1160" y2="960" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="1050" y="978" text-anchor="middle" class="tiny">events</text>
+
+    <!-- E2 -> 7.0 -->
+    <line x1="144" y1="756" x2="200" y2="756" stroke="#000" stroke-width="1.5" stroke-opacity="0"/>
+    <line x1="144" y1="708" x2="200" y2="708" stroke="#000" stroke-width="1.5"/>
+    <line x1="200" y1="708" x2="200" y2="900" stroke="#000" stroke-width="1.5"/>
+    <line x1="200" y1="900" x2="830" y2="900" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="500" y="893" text-anchor="middle" class="tiny">monitoring request</text>
+
+    <!-- 7.0 -> E2 -->
+    <line x1="830" y1="930" x2="225" y2="930" stroke="#000" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <line x1="225" y1="930" x2="225" y2="762" stroke="#000" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <line x1="225" y1="762" x2="144" y2="762" stroke="#000" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+    <text x="500" y="923" text-anchor="middle" class="tiny">usage statistics, audit and error reports</text>
+
+    <!-- ================= NOTATION ================= -->
+    <g>
+      <rect x="1080" y="690" width="200" height="120" fill="none" stroke="#bbb" stroke-width="1"/>
+      <text x="1094" y="712" class="smol bold">Notation</text>
+      <rect x="1094" y="722" width="40" height="20" fill="#e9e9e9" stroke="#000" stroke-width="1.4"/>
+      <text x="1144" y="737" class="tiny">Process</text>
+      <rect x="1094" y="750" width="40" height="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+      <rect x="1094" y="750" width="12" height="20" fill="#dcdcdc" stroke="#000" stroke-width="1.4"/>
+      <text x="1144" y="765" class="tiny">Data store</text>
+      <line x1="1094" y1="790" x2="1134" y2="790" stroke="#000" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="1144" y="795" class="tiny">Data flow</text>
+    </g>
+  </svg>
+</div>
+</body></html>

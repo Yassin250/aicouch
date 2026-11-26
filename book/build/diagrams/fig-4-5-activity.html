@@ -1,0 +1,188 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"></head>
+<body>
+<div id="canvas">
+  <div class="title">Figure 4.5: Activity Diagram — Asking the AI Study Coach a Question</div>
+  <div class="subtitle">The retrieval-augmented answering workflow, including the offline fallback</div>
+  <svg width="1180" height="1450" viewBox="0 0 1180 1450">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/>
+      </marker>
+    </defs>
+
+    <!-- swimlane headers -->
+    <rect x="20" y="10" width="1140" height="40" fill="#e9e9e9" stroke="#000" stroke-width="1.6"/>
+    <line x1="360" y1="10" x2="360" y2="1330" stroke="#000" stroke-width="1.4"/>
+    <line x1="740" y1="10" x2="740" y2="1330" stroke="#000" stroke-width="1.4"/>
+    <text x="190" y="36" text-anchor="middle" class="lbl bold">Student</text>
+    <text x="550" y="36" text-anchor="middle" class="lbl bold">AI Study Coach App (server)</text>
+    <text x="960" y="36" text-anchor="middle" class="lbl bold">AI Language Model</text>
+
+    <!-- start -->
+    <circle cx="190" cy="90" r="16" fill="#000"/>
+    <line x1="190" y1="106" x2="190" y2="140" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- A1 -->
+    <rect x="80" y="140" width="220" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="190" y="164" text-anchor="middle" class="smol">Open AI Assistant and</text>
+    <text x="190" y="182" text-anchor="middle" class="smol">choose a course filter</text>
+    <line x1="190" y1="196" x2="190" y2="230" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- A2 -->
+    <rect x="80" y="230" width="220" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="190" y="254" text-anchor="middle" class="smol">Type a question and</text>
+    <text x="190" y="272" text-anchor="middle" class="smol">submit it</text>
+    <line x1="190" y1="286" x2="190" y2="320" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- cross to server: A3 -->
+    <line x1="300" y1="258" x2="440" y2="258" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="368" y="250" text-anchor="middle" class="tiny">question</text>
+
+    <rect x="440" y="230" width="220" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="550" y="254" text-anchor="middle" class="smol">Validate session and</text>
+    <text x="550" y="272" text-anchor="middle" class="smol">course access</text>
+    <line x1="550" y1="286" x2="550" y2="320" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- decision D1 -->
+    <polygon points="550,320 640,365 550,410 460,365" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="550" y="360" text-anchor="middle" class="tiny">enrolled in</text>
+    <text x="550" y="374" text-anchor="middle" class="tiny">course?</text>
+
+    <!-- No branch -> error -->
+    <line x1="460" y1="365" x2="400" y2="365" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="428" y="357" text-anchor="middle" class="tiny">No</text>
+    <rect x="280" y="337" width="120" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="340" y="360" text-anchor="middle" class="tiny">Return access</text>
+    <text x="340" y="376" text-anchor="middle" class="tiny">error (403)</text>
+    <line x1="340" y1="393" x2="340" y2="1260" stroke="#000" stroke-width="1.6"/>
+    <line x1="340" y1="1260" x2="420" y2="1260" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- Yes -->
+    <line x1="550" y1="410" x2="550" y2="444" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="560" y="430" class="tiny">Yes</text>
+
+    <!-- A4 retrieve -->
+    <rect x="440" y="444" width="220" height="66" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="550" y="468" text-anchor="middle" class="smol">Retrieve indexed passages</text>
+    <text x="550" y="486" text-anchor="middle" class="tiny">vector similarity, or lexical</text>
+    <text x="550" y="500" text-anchor="middle" class="tiny">scoring when offline</text>
+    <line x1="550" y1="510" x2="550" y2="544" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- decision D2 -->
+    <polygon points="550,544 660,592 550,640 440,592" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="550" y="586" text-anchor="middle" class="tiny">relevant material</text>
+    <text x="550" y="600" text-anchor="middle" class="tiny">found?</text>
+
+    <!-- No -> offline/decline -->
+    <line x1="440" y1="592" x2="400" y2="592" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="418" y="584" text-anchor="middle" class="tiny">No</text>
+    <rect x="240" y="560" width="160" height="66" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="320" y="584" text-anchor="middle" class="tiny">Reply that the topic is</text>
+    <text x="320" y="600" text-anchor="middle" class="tiny">not in the uploaded</text>
+    <text x="320" y="616" text-anchor="middle" class="tiny">material; suggest upload</text>
+    <line x1="320" y1="626" x2="320" y2="660" stroke="#000" stroke-width="1.6" stroke-opacity="0"/>
+
+    <!-- Yes -> build context -->
+    <line x1="550" y1="640" x2="550" y2="676" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="560" y="662" class="tiny">Yes</text>
+
+    <rect x="440" y="676" width="220" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="550" y="700" text-anchor="middle" class="smol">Build prompt with numbered</text>
+    <text x="550" y="718" text-anchor="middle" class="smol">passages as context</text>
+
+    <!-- to model -->
+    <line x1="660" y1="704" x2="880" y2="704" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="770" y="696" text-anchor="middle" class="tiny">prompt</text>
+
+    <rect x="880" y="676" width="220" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="990" y="700" text-anchor="middle" class="smol">Generate explanation</text>
+    <text x="990" y="718" text-anchor="middle" class="smol">with citations [1], [2]</text>
+
+    <!-- model -> decision -->
+    <line x1="990" y1="732" x2="990" y2="770" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <polygon points="990,770 1100,818 990,866 880,818" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="990" y="812" text-anchor="middle" class="tiny">model call</text>
+    <text x="990" y="826" text-anchor="middle" class="tiny">succeeded?</text>
+
+    <!-- No -> offline fallback -->
+    <line x1="880" y1="818" x2="740" y2="818" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="810" y="810" text-anchor="middle" class="tiny">No</text>
+
+    <rect x="440" y="770" width="300" height="96" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="590" y="794" text-anchor="middle" class="smol bold">Offline fallback</text>
+    <text x="590" y="814" text-anchor="middle" class="tiny">quote the best-matching sentences</text>
+    <text x="590" y="830" text-anchor="middle" class="tiny">from the retrieved passages</text>
+    <text x="590" y="848" text-anchor="middle" class="tiny">and log a warning event</text>
+
+    <!-- Yes -> save -->
+    <line x1="990" y1="866" x2="990" y2="906" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="1000" y="890" class="tiny">Yes</text>
+
+    <rect x="880" y="906" width="220" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="990" y="930" text-anchor="middle" class="smol">Save message, answer</text>
+    <text x="990" y="948" text-anchor="middle" class="smol">and source list</text>
+
+    <!-- fallback -> save -->
+    <line x1="740" y1="830" x2="760" y2="830" stroke="#000" stroke-width="1.6"/>
+    <line x1="760" y1="830" x2="760" y2="934" stroke="#000" stroke-width="1.6"/>
+    <line x1="760" y1="934" x2="880" y2="934" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- save -> return -->
+    <line x1="990" y1="962" x2="990" y2="1000" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- merge node -->
+    <circle cx="550" cy="1000" r="4" fill="#000"/>
+    <line x1="990" y1="1000" x2="990" y2="1024" stroke="#000" stroke-width="1.6"/>
+    <line x1="990" y1="1024" x2="550" y2="1024" stroke="#000" stroke-width="1.6"/>
+    <line x1="550" y1="1024" x2="550" y2="1004" stroke="#000" stroke-width="1.6"/>
+    <line x1="320" y1="626" x2="320" y2="1000" stroke="#000" stroke-width="1.6"/>
+    <line x1="320" y1="1000" x2="546" y2="1000" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="550" y1="1004" x2="550" y2="1060" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <rect x="400" y="1060" width="300" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="550" y="1084" text-anchor="middle" class="smol">Return answer with source list</text>
+    <text x="550" y="1102" text-anchor="middle" class="smol">and mode indicator</text>
+    <line x1="400" y1="1088" x2="300" y2="1088" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <rect x="80" y="1060" width="220" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="190" y="1084" text-anchor="middle" class="smol">Read answer and open</text>
+    <text x="190" y="1102" text-anchor="middle" class="smol">the cited document</text>
+    
+
+    <polygon points="190,1130 300,1178 190,1226 80,1178" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="190" y="1172" text-anchor="middle" class="tiny">question</text>
+    <text x="190" y="1186" text-anchor="middle" class="tiny">answered?</text>
+
+    <!-- yes -> end -->
+    <line x1="190" y1="1226" x2="190" y2="1262" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="200" y="1248" class="tiny">Yes</text>
+    <circle cx="190" cy="1280" r="18" fill="#fff" stroke="#000" stroke-width="1.8"/>
+    <circle cx="190" cy="1280" r="11" fill="#000"/>
+
+    <!-- error path termination -->
+    <rect x="420" y="1232" width="220" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="530" y="1256" text-anchor="middle" class="smol">Show error message</text>
+    <text x="530" y="1274" text-anchor="middle" class="smol">to the student</text>
+    <line x1="640" y1="1260" x2="690" y2="1260" stroke="#000" stroke-width="1.6" marker-end="url(#ar)"/>
+    <circle cx="708" cy="1260" r="18" fill="#fff" stroke="#000" stroke-width="1.8"/>
+    <circle cx="708" cy="1260" r="11" fill="#000"/>
+
+    <!-- legend -->
+    <g>
+      <rect x="20" y="1355" width="1140" height="70" fill="none" stroke="#999" stroke-width="1"/>
+      <circle cx="48" cy="1395" r="12" fill="#000"/>
+      <text x="70" y="1400" class="tiny">Start</text>
+      <circle cx="150" cy="1395" r="12" fill="#fff" stroke="#000" stroke-width="1.8"/>
+      <circle cx="150" cy="1395" r="7" fill="#000"/>
+      <text x="172" y="1400" class="tiny">End</text>
+      <rect x="240" y="1381" width="46" height="26" rx="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+      <text x="298" y="1400" class="tiny">Activity</text>
+      <polygon points="420,1373 470,1394 420,1415 370,1394" fill="#fff" stroke="#000" stroke-width="1.4"/>
+      <text x="484" y="1400" class="tiny">Decision</text>
+      <text x="560" y="1400" class="tiny">Swimlanes separate the student, the server processing and the external model.</text>
+    </g>
+  </svg>
+</div>
+</body></html>

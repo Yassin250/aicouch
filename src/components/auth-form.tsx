@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react";
 
@@ -33,7 +34,12 @@ export function LoginForm() {
         return;
       }
 
-      const target = data.role === "ADMIN" ? "/admin" : "/dashboard";
+      const target =
+        data.role === "ADMIN"
+          ? "/admin"
+          : data.hasEnrolledCourses === false
+            ? "/courses/select"
+            : "/dashboard";
       router.replace(target);
       router.refresh();
     } catch {
@@ -129,6 +135,7 @@ export function RegisterForm({ programmes }: { programmes: Programme[] }) {
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
   function update(key: keyof typeof form, value: string) {
@@ -139,6 +146,7 @@ export function RegisterForm({ programmes }: { programmes: Programme[] }) {
     event.preventDefault();
     setBusy(true);
     setError(null);
+    setErrorCode(null);
 
     try {
       const response = await fetch("/api/auth/register", {
@@ -150,11 +158,12 @@ export function RegisterForm({ programmes }: { programmes: Programme[] }) {
 
       if (!response.ok) {
         setError(data.error ?? "Could not create your account.");
+        setErrorCode(data.code ?? null);
         setBusy(false);
         return;
       }
 
-      router.replace("/dashboard");
+      router.replace("/courses/select");
       router.refresh();
     } catch {
       setError("Could not reach the server. Check your connection.");
@@ -205,6 +214,7 @@ export function RegisterForm({ programmes }: { programmes: Programme[] }) {
             onChange={(event) => update("regNumber", event.target.value)}
             placeholder="BBICT/2024/001"
             className="field"
+            required
           />
         </div>
         <div>
@@ -276,9 +286,23 @@ export function RegisterForm({ programmes }: { programmes: Programme[] }) {
       </div>
 
       {error ? (
-        <div className="flex items-start gap-2 rounded-lg border border-rose-soft bg-rose-soft px-3 py-2 text-[12.5px] text-rose">
-          <AlertCircle size={14} className="mt-0.5 shrink-0" />
-          {error}
+        <div className="rounded-lg border border-rose-soft bg-rose-soft px-3 py-2.5 text-[12.5px] text-rose">
+          <div className="flex items-start gap-2">
+            <AlertCircle size={14} className="mt-0.5 shrink-0" />
+            <div className="space-y-1.5">
+              <p>{error}</p>
+              {errorCode === "REG_NUMBER_EXISTS" || error.toLowerCase().includes("registration number") ? (
+                <p className="font-medium">
+                  <Link
+                    href="/login"
+                    className="inline-flex items-center gap-1 font-semibold text-brand underline hover:text-brand-dark"
+                  >
+                    Go to the sign-in page &rarr;
+                  </Link>
+                </p>
+              ) : null}
+            </div>
+          </div>
         </div>
       ) : null}
 
@@ -301,8 +325,7 @@ export function RegisterForm({ programmes }: { programmes: Programme[] }) {
       </button>
 
       <p className="text-[11px] leading-relaxed text-muted">
-        You will be enrolled automatically in the courses for your programme and
-        year of study.
+        After creating your account, you will select the courses you are enrolled in to get started.
       </p>
     </form>
   );

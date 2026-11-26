@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
@@ -37,6 +38,11 @@ export default async function DashboardPage() {
   const courses = await getAccessibleCourses(user, {
     _count: { select: { documents: true } },
   });
+
+  // Students with 0 enrolled courses must select their courses first
+  if (courses.length === 0) {
+    redirect("/courses/select");
+  }
   const courseIds = courses.map((course) => course.id);
 
   const startOfToday = new Date();
@@ -315,15 +321,23 @@ export default async function DashboardPage() {
 
           <section className="animate-rise">
             <div className="mb-2.5 flex items-center justify-between">
-              <h2 className="text-[14px] font-semibold text-ink">Your courses</h2>
-              <span className="text-[11.5px] text-muted">
-                {user.programme?.name ?? "All programmes"}
-              </span>
+              <div className="flex items-center gap-2">
+                <h2 className="text-[14px] font-semibold text-ink">Your courses</h2>
+                <span className="chip border-line bg-surface-muted font-mono text-[11px] text-muted">
+                  {courses.length} enrolled
+                </span>
+              </div>
+              <Link
+                href="/courses/select"
+                className="text-[12.5px] font-medium text-brand hover:text-brand-dark"
+              >
+                Manage courses &rarr;
+              </Link>
             </div>
 
             {courses.length ? (
               <div className="grid gap-3 sm:grid-cols-2">
-                {courses.slice(0, 6).map((course) => (
+                {courses.map((course) => (
                   <Link
                     key={course.id}
                     href={`/materials?course=${course.id}`}

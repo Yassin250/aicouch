@@ -10,7 +10,7 @@ import { readSession } from "./session";
 export const ROLES = {
   STUDENT: "STUDENT",
   ADMIN: "ADMIN",
-} as const;
+} as const; 
 
 export type Role = (typeof ROLES)[keyof typeof ROLES];
 

@@ -66,6 +66,11 @@ export async function POST(request: Request) {
 
   await createSession({ userId: user.id, role: user.role });
 
+  const enrolledCount =
+    user.role === "STUDENT"
+      ? await db.enrollment.count({ where: { studentId: user.id } })
+      : 0;
+
   await logEvent({
     category: "AUTH",
     message: "Signed in",
@@ -73,5 +78,9 @@ export async function POST(request: Request) {
     userId: user.id,
   });
 
-  return NextResponse.json({ ok: true, role: user.role });
+  return NextResponse.json({
+    ok: true,
+    role: user.role,
+    hasEnrolledCourses: enrolledCount > 0,
+  });
 }

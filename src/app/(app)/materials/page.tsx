@@ -248,7 +248,7 @@ export default async function MaterialsPage({
               ? "Try a shorter phrase or a single key term."
               : courses.length
                 ? "Upload your notes, handouts or images. Once indexed, the AI coach can explain, summarise and quiz you on them."
-                : "Ask the administrator to enrol you in your courses, then come back to upload notes."}
+                : "Select the courses you are currently taking, then return here to upload notes."}
           </p>
           <div className="mt-5 flex justify-center gap-2">
             {query ? (
@@ -265,7 +265,11 @@ export default async function MaterialsPage({
                 }))}
                 defaultCourseId={activeCourse?.id}
               />
-            ) : null}
+            ) : (
+              <Link href="/courses/select" className="btn btn-primary">
+                Select your courses
+              </Link>
+            )}
           </div>
         </div>
       )}

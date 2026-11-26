@@ -1,0 +1,170 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"></head>
+<body>
+<div id="canvas">
+  <div class="title">Figure 4.4: Administrator Use Case Diagram</div>
+  <div class="subtitle">Administrative use cases, including the system actions they depend on</div>
+  <svg width="1150" height="1150" viewBox="0 0 1150 1150">
+    <defs>
+      <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M 0 0 L 12 6 L 0 12 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+      </marker>
+    </defs>
+
+    <rect x="330" y="20" width="800" height="1105" fill="none" stroke="#000" stroke-width="2"/>
+    <rect x="480" y="42" width="500" height="34" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="730" y="64" text-anchor="middle" class="lbl bold">AI Study Coach App — Administrator Subject Boundary</text>
+
+    <!-- ACTOR -->
+    <g stroke="#000" stroke-width="1.8" fill="none">
+      <circle cx="120" cy="540" r="26" fill="#fff"/>
+      <line x1="120" y1="566" x2="120" y2="652"/>
+      <line x1="70" y1="600" x2="170" y2="600"/>
+      <line x1="120" y1="652" x2="82" y2="720"/>
+      <line x1="120" y1="652" x2="158" y2="720"/>
+    </g>
+    <text x="120" y="750" text-anchor="middle" class="lbl bold">Administrator</text>
+    <text x="120" y="770" text-anchor="middle" class="tiny">academic / ICT staff</text>
+
+    <!-- ============ GROUP: SESSION ============ -->
+    <rect x="370" y="95" width="740" height="140" fill="none" stroke="#777" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="382" y="115" class="tiny bold">ACCESS</text>
+
+    <ellipse cx="530" cy="185" rx="115" ry="38" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="530" y="179" text-anchor="middle" class="smol bold">Sign in as administrator</text>
+    <text x="530" y="197" text-anchor="middle" class="tiny">AC-01</text>
+
+    <ellipse cx="810" cy="185" rx="115" ry="38" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="810" y="179" text-anchor="middle" class="smol bold">View system overview</text>
+    <text x="810" y="197" text-anchor="middle" class="tiny">AC-02</text>
+
+    <ellipse cx="1065" cy="185" rx="70" ry="38" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="1065" y="179" text-anchor="middle" class="smol bold">Sign out</text>
+    <text x="1065" y="197" text-anchor="middle" class="tiny">AC-03</text>
+
+    <!-- ============ GROUP: ACCOUNTS ============ -->
+    <rect x="370" y="260" width="740" height="270" fill="none" stroke="#777" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="382" y="280" class="tiny bold">ACCOUNT MANAGEMENT</text>
+
+    <ellipse cx="530" cy="345" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="530" y="339" text-anchor="middle" class="smol bold">Create user account</text>
+    <text x="530" y="357" text-anchor="middle" class="tiny">AC-04</text>
+
+    <ellipse cx="810" cy="345" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="810" y="339" text-anchor="middle" class="smol bold">Search and filter</text>
+    <text x="810" y="357" text-anchor="middle" class="smol bold">accounts</text>
+    <text x="810" y="373" text-anchor="middle" class="tiny">AC-05</text>
+
+    <ellipse cx="1065" cy="345" rx="70" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="1065" y="339" text-anchor="middle" class="smol bold">Change role</text>
+    <text x="1065" y="357" text-anchor="middle" class="tiny">AC-06</text>
+
+    <ellipse cx="530" cy="470" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="530" y="464" text-anchor="middle" class="smol bold">Deactivate or</text>
+    <text x="530" y="482" text-anchor="middle" class="smol bold">reactivate account</text>
+    <text x="530" y="498" text-anchor="middle" class="tiny">AC-07</text>
+
+    <ellipse cx="810" cy="470" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="810" y="464" text-anchor="middle" class="smol bold">Reset password</text>
+    <text x="810" y="482" text-anchor="middle" class="tiny">AC-08</text>
+
+    <ellipse cx="1065" cy="470" rx="70" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="1065" y="464" text-anchor="middle" class="smol bold">Delete account</text>
+    <text x="1065" y="482" text-anchor="middle" class="tiny">AC-09</text>
+
+    <!-- ============ GROUP: ACADEMIC STRUCTURE ============ -->
+    <rect x="370" y="555" width="740" height="270" fill="none" stroke="#777" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="382" y="575" class="tiny bold">ACADEMIC STRUCTURE</text>
+
+    <ellipse cx="530" cy="640" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="530" y="634" text-anchor="middle" class="smol bold">Manage programmes</text>
+    <text x="530" y="652" text-anchor="middle" class="tiny">AC-10</text>
+
+    <ellipse cx="810" cy="640" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="810" y="634" text-anchor="middle" class="smol bold">Manage courses</text>
+    <text x="810" y="652" text-anchor="middle" class="tiny">AC-11</text>
+
+    <ellipse cx="1065" cy="640" rx="70" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="1065" y="634" text-anchor="middle" class="smol bold">Assign lecturer</text>
+    <text x="1065" y="652" text-anchor="middle" class="tiny">AC-12</text>
+
+    <ellipse cx="530" cy="765" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="530" y="759" text-anchor="middle" class="smol bold">Manage student</text>
+    <text x="530" y="777" text-anchor="middle" class="smol bold">enrolments</text>
+    <text x="530" y="793" text-anchor="middle" class="tiny">AC-13</text>
+
+    <ellipse cx="810" cy="765" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="810" y="759" text-anchor="middle" class="smol bold">Review all uploaded</text>
+    <text x="810" y="777" text-anchor="middle" class="smol bold">materials</text>
+    <text x="810" y="793" text-anchor="middle" class="tiny">AC-14</text>
+
+    <ellipse cx="1065" cy="765" rx="70" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="1065" y="759" text-anchor="middle" class="smol bold">Delete material</text>
+    <text x="1065" y="777" text-anchor="middle" class="tiny">AC-15</text>
+
+    <!-- ============ GROUP: MONITORING ============ -->
+    <rect x="370" y="850" width="740" height="255" fill="none" stroke="#777" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="382" y="870" class="tiny bold">MONITORING, AUDIT AND AI SERVICE</text>
+
+    <ellipse cx="530" cy="930" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="530" y="924" text-anchor="middle" class="smol bold">View usage statistics</text>
+    <text x="530" y="942" text-anchor="middle" class="tiny">AC-16</text>
+
+    <ellipse cx="810" cy="930" rx="115" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="810" y="924" text-anchor="middle" class="smol bold">Review audit trail</text>
+    <text x="810" y="942" text-anchor="middle" class="tiny">AC-17</text>
+
+    <ellipse cx="1065" cy="930" rx="70" ry="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="1065" y="924" text-anchor="middle" class="smol bold">Review errors</text>
+    <text x="1065" y="942" text-anchor="middle" class="tiny">AC-18</text>
+
+    <ellipse cx="670" cy="1045" rx="115" ry="40" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="670" y="1039" text-anchor="middle" class="smol bold">Check AI service status</text>
+    <text x="670" y="1057" text-anchor="middle" class="tiny">AC-19</text>
+
+    <ellipse cx="960" cy="1045" rx="115" ry="40" fill="#fff" stroke="#000" stroke-width="1.6"/>
+    <text x="960" y="1039" text-anchor="middle" class="smol bold">Confirm sign-in failure</text>
+    <text x="960" y="1057" text-anchor="middle" class="tiny">AC-20</text>
+
+    <!-- ============ ASSOCIATIONS ============ -->
+    <g stroke="#000" stroke-width="1.3" fill="none">
+      <polyline points="170,575 240,575 240,185 415,185"/>
+      <polyline points="170,575 300,575 300,345 415,345"/>
+      <polyline points="170,575 310,575 310,640 415,640"/>
+      <polyline points="170,575 250,575 250,470 415,470"/>
+      <polyline points="170,575 290,575 290,765 415,765"/>
+      <polyline points="170,575 320,575 320,930 415,930"/>
+    </g>
+
+    <!-- ============ INCLUDE / EXTEND ============ -->
+    <!-- AC-04 includes AC-13 for student accounts -->
+    <path d="M 645 355 C 690 450, 660 660, 617 723" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+    <text x="700" y="545" text-anchor="start" class="tiny">«extend»</text>
+
+    <!-- AC-11 includes AC-12 -->
+    <line x1="925" y1="640" x2="995" y2="640" stroke="#000" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+    <text x="960" y="632" text-anchor="middle" class="tiny">«include»</text>
+
+    <!-- AC-02 includes AC-16 -->
+    <path d="M 810 223 C 810 700, 700 860, 610 888" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+    <text x="700" y="856" text-anchor="middle" class="tiny">«include»</text>
+
+    <!-- AC-02 includes AC-19 -->
+    <path d="M 860 218 C 950 700, 800 950, 700 1005" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+    <text x="880" y="990" text-anchor="middle" class="tiny">«include»</text>
+
+    <!-- AC-17 includes AC-20 -->
+    <line x1="875" y1="966" x2="907" y2="1007" stroke="#000" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+
+    <!-- notation -->
+    <rect x="40" y="850" width="250" height="130" fill="none" stroke="#999" stroke-width="1"/>
+    <text x="54" y="872" class="tiny bold">Notation</text>
+    <ellipse cx="80" cy="895" rx="26" ry="13" fill="#fff" stroke="#000" stroke-width="1.4"/>
+    <text x="118" y="899" class="tiny">Use case</text>
+    <line x1="54" y1="922" x2="100" y2="922" stroke="#000" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+    <text x="118" y="926" class="tiny">«include» / «extend»</text>
+    <line x1="54" y1="950" x2="106" y2="950" stroke="#000" stroke-width="1.3"/>
+    <text x="118" y="954" class="tiny">Association</text>
+  </svg>
+</div>
+</body></html>

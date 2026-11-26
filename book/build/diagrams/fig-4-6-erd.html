@@ -1,0 +1,324 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"></head>
+<body>
+<div id="canvas">
+  <div class="title">Figure 4.6: Entity Relationship Diagram of the Study-Coach Database</div>
+  <div class="subtitle">Sixteen relations in third normal form; primary keys are underlined, foreign keys are marked FK</div>
+  <svg width="1520" height="1260" viewBox="0 0 1520 1260">
+    <defs>
+      <marker id="crow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+        <path d="M 1 6 L 11 1 M 1 6 L 11 6 M 1 6 L 11 11" fill="none" stroke="#000" stroke-width="1.5"/>
+      </marker>
+      <marker id="one" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+        <path d="M 4 1 L 4 11 M 8 1 L 8 11" fill="none" stroke="#000" stroke-width="1.4"/>
+      </marker>
+    </defs>
+
+    <!-- programmes / courses / users -->
+
+    <!-- Programme -->
+    <g>
+      <rect x="20" y="70" width="230" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="135" y="90" text-anchor="middle" class="smol bold">Programme</text>
+      <rect x="20" y="100" width="230" height="112" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="32" y="120" class="tiny bold">PK</text><text x="60" y="120" class="tiny" text-decoration="underline">id</text>
+      <text x="32" y="138" class="tiny">code (unique)</text>
+      <text x="32" y="156" class="tiny">name</text>
+      <text x="32" y="174" class="tiny">description</text>
+      <text x="32" y="192" class="tiny">durationYears</text>
+    </g>
+
+    <!-- Course -->
+    <g>
+      <rect x="620" y="70" width="250" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="745" y="90" text-anchor="middle" class="smol bold">Course</text>
+      <rect x="620" y="100" width="250" height="176" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="632" y="120" class="tiny bold">PK</text><text x="660" y="120" class="tiny" text-decoration="underline">id</text>
+      <text x="632" y="138" class="tiny">code (unique)</text>
+      <text x="632" y="156" class="tiny">title</text>
+      <text x="632" y="174" class="tiny">description</text>
+      <text x="632" y="192" class="tiny">credits · yearOfStudy · semester</text>
+      <text x="632" y="210" class="tiny bold">FK</text><text x="660" y="210" class="tiny">programmeId</text>
+      <text x="632" y="228" class="tiny bold">FK</text><text x="660" y="228" class="tiny">lecturerId → User</text>
+      <text x="632" y="246" class="tiny">createdAt</text>
+      <text x="632" y="264" class="tiny">unique (code)</text>
+    </g>
+
+    <!-- User -->
+    <g>
+      <rect x="1180" y="70" width="250" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="1305" y="90" text-anchor="middle" class="smol bold">User</text>
+      <rect x="1180" y="100" width="250" height="230" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="1192" y="120" class="tiny bold">PK</text><text x="1220" y="120" class="tiny" text-decoration="underline">id</text>
+      <text x="1192" y="138" class="tiny">fullName</text>
+      <text x="1192" y="156" class="tiny">email (unique)</text>
+      <text x="1192" y="174" class="tiny">passwordHash</text>
+      <text x="1192" y="192" class="tiny">role : STUDENT | ADMIN</text>
+      <text x="1192" y="210" class="tiny">regNumber (unique, null)</text>
+      <text x="1192" y="228" class="tiny">yearOfStudy</text>
+      <text x="1192" y="246" class="tiny bold">FK</text><text x="1220" y="246" class="tiny">programmeId</text>
+      <text x="1192" y="264" class="tiny">isActive · lastLoginAt</text>
+      <text x="1192" y="282" class="tiny">createdAt · updatedAt</text>
+      <text x="1192" y="300" class="tiny">lecturerId (self-reference)</text>
+      <text x="1192" y="318" class="tiny">index (role)</text>
+      <text x="1192" y="336" class="tiny">— one record enrols in many</text>
+    </g>
+
+    <!-- Enrollment -->
+    <g>
+      <rect x="620" y="320" width="250" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="745" y="340" text-anchor="middle" class="smol bold">Enrollment</text>
+      <rect x="620" y="350" width="250" height="112" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="632" y="370" class="tiny bold">PK</text><text x="660" y="370" class="tiny" text-decoration="underline">id</text>
+      <text x="632" y="388" class="tiny bold">FK</text><text x="660" y="388" class="tiny">studentId → User</text>
+      <text x="632" y="406" class="tiny bold">FK</text><text x="660" y="406" class="tiny">courseId → Course</text>
+      <text x="632" y="424" class="tiny">createdAt</text>
+      <text x="632" y="442" class="tiny">unique (studentId, courseId)</text>
+    </g>
+
+    <!-- Document -->
+    <g>
+      <rect x="1180" y="370" width="250" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="1305" y="390" text-anchor="middle" class="smol bold">Document</text>
+      <rect x="1180" y="400" width="250" height="230" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="1192" y="420" class="tiny bold">PK</text><text x="1220" y="420" class="tiny" text-decoration="underline">id</text>
+      <text x="1192" y="438" class="tiny">title · description</text>
+      <text x="1192" y="456" class="tiny bold">FK</text><text x="1220" y="456" class="tiny">courseId → Course</text>
+      <text x="1192" y="474" class="tiny bold">FK</text><text x="1220" y="474" class="tiny">uploadedById → User</text>
+      <text x="1192" y="492" class="tiny">fileName · fileType · fileSize</text>
+      <text x="1192" y="510" class="tiny">pageCount · charCount</text>
+      <text x="1192" y="528" class="tiny">status · errorMessage</text>
+      <text x="1192" y="546" class="tiny">summary · improvedNotes</text>
+      <text x="1192" y="564" class="tiny">embeddingStatus</text>
+      <text x="1192" y="582" class="tiny">createdAt · updatedAt</text>
+      <text x="1192" y="600" class="tiny">index (courseId, uploadedById)</text>
+      <text x="1192" y="618" class="tiny">visibility: course | private</text>
+    </g>
+
+    <!-- DocumentChunk -->
+    <g>
+      <rect x="1180" y="680" width="250" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="1305" y="700" text-anchor="middle" class="smol bold">DocumentChunk</text>
+      <rect x="1180" y="710" width="250" height="130" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="1192" y="730" class="tiny bold">PK</text><text x="1220" y="730" class="tiny" text-decoration="underline">id</text>
+      <text x="1192" y="748" class="tiny bold">FK</text><text x="1220" y="748" class="tiny">documentId → Document</text>
+      <text x="1192" y="766" class="tiny">chunkIndex</text>
+      <text x="1192" y="784" class="tiny">content</text>
+      <text x="1192" y="802" class="tiny">pageNumber</text>
+      <text x="1192" y="820" class="tiny">embedding (JSON vector)</text>
+    </g>
+
+    <!-- ChatSession -->
+    <g>
+      <rect x="20" y="350" width="230" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="135" y="370" text-anchor="middle" class="smol bold">ChatSession</text>
+      <rect x="20" y="380" width="230" height="130" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="32" y="400" class="tiny bold">PK</text><text x="60" y="400" class="tiny" text-decoration="underline">id</text>
+      <text x="32" y="418" class="tiny bold">FK</text><text x="60" y="418" class="tiny">studentId → User</text>
+      <text x="32" y="436" class="tiny bold">FK</text><text x="60" y="436" class="tiny">courseId → Course</text>
+      <text x="32" y="454" class="tiny">title</text>
+      <text x="32" y="472" class="tiny">createdAt · updatedAt</text>
+      <text x="32" y="490" class="tiny">index (studentId)</text>
+    </g>
+
+    <!-- ChatMessage -->
+    <g>
+      <rect x="20" y="560" width="230" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="135" y="580" text-anchor="middle" class="smol bold">ChatMessage</text>
+      <rect x="20" y="590" width="230" height="112" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="32" y="610" class="tiny bold">PK</text><text x="60" y="610" class="tiny" text-decoration="underline">id</text>
+      <text x="32" y="628" class="tiny bold">FK</text><text x="60" y="628" class="tiny">sessionId → ChatSession</text>
+      <text x="32" y="646" class="tiny">role : user | assistant</text>
+      <text x="32" y="664" class="tiny">content</text>
+      <text x="32" y="682" class="tiny">sources (JSON citations)</text>
+    </g>
+
+    <!-- Quiz -->
+    <g>
+      <rect x="620" y="510" width="250" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="745" y="530" text-anchor="middle" class="smol bold">Quiz</text>
+      <rect x="620" y="540" width="250" height="148" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="632" y="560" class="tiny bold">PK</text><text x="660" y="560" class="tiny" text-decoration="underline">id</text>
+      <text x="632" y="578" class="tiny bold">FK</text><text x="660" y="578" class="tiny">courseId → Course</text>
+      <text x="632" y="596" class="tiny bold">FK</text><text x="660" y="596" class="tiny">documentId → Document</text>
+      <text x="632" y="614" class="tiny bold">FK</text><text x="660" y="614" class="tiny">createdById → User</text>
+      <text x="632" y="632" class="tiny">title · description</text>
+      <text x="632" y="650" class="tiny">difficulty</text>
+      <text x="632" y="668" class="tiny">status · createdAt</text>
+    </g>
+
+    <!-- Question -->
+    <g>
+      <rect x="620" y="740" width="250" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="745" y="760" text-anchor="middle" class="smol bold">Question</text>
+      <rect x="620" y="770" width="250" height="148" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="632" y="790" class="tiny bold">PK</text><text x="660" y="790" class="tiny" text-decoration="underline">id</text>
+      <text x="632" y="808" class="tiny bold">FK</text><text x="660" y="808" class="tiny">quizId → Quiz</text>
+      <text x="632" y="826" class="tiny">prompt</text>
+      <text x="632" y="844" class="tiny">options (JSON, 4 values)</text>
+      <text x="632" y="862" class="tiny">correctIndex · explanation</text>
+      <text x="632" y="880" class="tiny">topic</text>
+      <text x="632" y="898" class="tiny">order</text>
+    </g>
+
+    <!-- QuizAttempt -->
+    <g>
+      <rect x="900" y="740" width="250" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="1025" y="760" text-anchor="middle" class="smol bold">QuizAttempt</text>
+      <rect x="900" y="770" width="250" height="148" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="912" y="790" class="tiny bold">PK</text><text x="940" y="790" class="tiny" text-decoration="underline">id</text>
+      <text x="912" y="808" class="tiny bold">FK</text><text x="940" y="808" class="tiny">quizId → Quiz</text>
+      <text x="912" y="826" class="tiny bold">FK</text><text x="940" y="826" class="tiny">studentId → User</text>
+      <text x="912" y="844" class="tiny">score · total</text>
+      <text x="912" y="862" class="tiny">answers (JSON)</text>
+      <text x="912" y="880" class="tiny">startedAt · completedAt</text>
+    </g>
+
+    <!-- StudyPlan -->
+    <g>
+      <rect x="20" y="760" width="230" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="135" y="780" text-anchor="middle" class="smol bold">StudyPlan</text>
+      <rect x="20" y="790" width="230" height="130" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="32" y="810" class="tiny bold">PK</text><text x="60" y="810" class="tiny" text-decoration="underline">id</text>
+      <text x="32" y="828" class="tiny bold">FK</text><text x="60" y="828" class="tiny">studentId → User</text>
+      <text x="32" y="846" class="tiny bold">FK</text><text x="60" y="846" class="tiny">courseId → Course</text>
+      <text x="32" y="864" class="tiny">title · goal</text>
+      <text x="32" y="882" class="tiny">startDate · endDate</text>
+      <text x="32" y="900" class="tiny">createdAt</text>
+    </g>
+
+    <!-- StudyActivity -->
+    <g>
+      <rect x="20" y="960" width="230" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="135" y="980" text-anchor="middle" class="smol bold">StudyActivity</text>
+      <rect x="20" y="990" width="230" height="148" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="32" y="1010" class="tiny bold">PK</text><text x="60" y="1010" class="tiny" text-decoration="underline">id</text>
+      <text x="32" y="1028" class="tiny bold">FK</text><text x="60" y="1028" class="tiny">planId → StudyPlan</text>
+      <text x="32" y="1046" class="tiny bold">FK</text><text x="60" y="1046" class="tiny">courseId → Course</text>
+      <text x="32" y="1064" class="tiny">title</text>
+      <text x="32" y="1082" class="tiny">scheduledFor</text>
+      <text x="32" y="1100" class="tiny">durationMinutes</text>
+      <text x="32" y="1118" class="tiny">status · completedAt</text>
+    </g>
+
+    <!-- Recommendation -->
+    <g>
+      <rect x="340" y="960" width="240" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="460" y="980" text-anchor="middle" class="smol bold">Recommendation</text>
+      <rect x="340" y="990" width="240" height="130" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="352" y="1010" class="tiny bold">PK</text><text x="380" y="1010" class="tiny" text-decoration="underline">id</text>
+      <text x="352" y="1028" class="tiny bold">FK</text><text x="380" y="1028" class="tiny">studentId → User</text>
+      <text x="352" y="1046" class="tiny bold">FK</text><text x="380" y="1046" class="tiny">courseId → Course</text>
+      <text x="352" y="1064" class="tiny">topic · reason</text>
+      <text x="352" y="1082" class="tiny">priority</text>
+      <text x="352" y="1100" class="tiny">status : NEW | REVISED</text>
+    </g>
+
+    <!-- Deadline -->
+    <g>
+      <rect x="900" y="960" width="250" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="1025" y="980" text-anchor="middle" class="smol bold">Deadline</text>
+      <rect x="900" y="990" width="250" height="130" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="912" y="1010" class="tiny bold">PK</text><text x="940" y="1010" class="tiny" text-decoration="underline">id</text>
+      <text x="912" y="1028" class="tiny bold">FK</text><text x="940" y="1028" class="tiny">studentId → User</text>
+      <text x="912" y="1046" class="tiny bold">FK</text><text x="940" y="1046" class="tiny">courseId → Course</text>
+      <text x="912" y="1064" class="tiny">title · type</text>
+      <text x="912" y="1082" class="tiny">dueDate · notes</text>
+      <text x="912" y="1100" class="tiny">status : OPEN | DONE</text>
+    </g>
+
+    <!-- SystemEvent -->
+    <g>
+      <rect x="340" y="740" width="240" height="30" fill="#dcdcdc" stroke="#000" stroke-width="1.6"/>
+      <text x="460" y="760" text-anchor="middle" class="smol bold">SystemEvent</text>
+      <rect x="340" y="770" width="240" height="130" fill="#fff" stroke="#000" stroke-width="1.6"/>
+      <text x="352" y="790" class="tiny bold">PK</text><text x="380" y="790" class="tiny" text-decoration="underline">id</text>
+      <text x="352" y="808" class="tiny">level · category</text>
+      <text x="352" y="826" class="tiny">message · detail</text>
+      <text x="352" y="844" class="tiny bold">FK</text><text x="380" y="844" class="tiny">userId → User</text>
+      <text x="352" y="862" class="tiny">createdAt</text>
+      <text x="352" y="880" class="tiny">index (level, createdAt)</text>
+    </g>
+
+    <!-- ================= RELATIONSHIP LINES ================= -->
+    <line x1="250" y1="132" x2="620" y2="132" stroke="#000" stroke-width="1.4" marker-start="url(#one)" marker-end="url(#crow)"/>
+    <text x="435" y="124" text-anchor="middle" class="tiny">offers  1 : N</text>
+
+    <line x1="125" y1="100" x2="125" y2="30" stroke="#000" stroke-width="1.4"/>
+    <line x1="125" y1="30" x2="1305" y2="30" stroke="#000" stroke-width="1.4"/>
+    <line x1="1305" y1="30" x2="1305" y2="70" stroke="#000" stroke-width="1.4" marker-end="url(#crow)"/>
+    <text x="760" y="23" text-anchor="middle" class="tiny">Programme enrols User  1 : N</text>
+
+    <line x1="745" y1="276" x2="745" y2="320" stroke="#000" stroke-width="1.4" marker-start="url(#one)" marker-end="url(#crow)"/>
+    <text x="755" y="302" class="tiny">1 : N</text>
+
+    <line x1="930" y1="246" x2="905" y2="246" stroke="#000" stroke-width="1.4"/>
+    <line x1="905" y1="246" x2="905" y2="330" stroke="#000" stroke-width="1.4"/>
+    <line x1="905" y1="330" x2="870" y2="330" stroke="#000" stroke-width="1.4" marker-end="url(#crow)"/>
+    <text x="913" y="290" class="tiny">1 : N</text>
+
+    <line x1="870" y1="120" x2="990" y2="120" stroke="#000" stroke-width="1.4"/>
+    <line x1="990" y1="120" x2="990" y2="412" stroke="#000" stroke-width="1.4"/>
+    <line x1="990" y1="412" x2="930" y2="412" stroke="#000" stroke-width="1.4" marker-start="url(#one)" marker-end="url(#crow)"/>
+    <text x="998" y="300" text-anchor="end" class="tiny">1 : N</text>
+
+    <line x1="1305" y1="630" x2="1305" y2="680" stroke="#000" stroke-width="1.4" marker-start="url(#one)" marker-end="url(#crow)"/>
+    <text x="1315" y="660" class="tiny">1 : N</text>
+
+    <line x1="1180" y1="170" x2="330" y2="170" stroke="#000" stroke-width="1.4"/>
+    <line x1="330" y1="170" x2="330" y2="380" stroke="#000" stroke-width="1.4"/>
+    <line x1="330" y1="380" x2="250" y2="380" stroke="#000" stroke-width="1.4" marker-end="url(#crow)"/>
+    <text x="338" y="330" class="tiny">1 : N</text>
+
+    <line x1="135" y1="510" x2="135" y2="560" stroke="#000" stroke-width="1.4" marker-start="url(#one)" marker-end="url(#crow)"/>
+    <text x="145" y="540" class="tiny">1 : N</text>
+
+    <line x1="620" y1="252" x2="612" y2="252" stroke="#000" stroke-width="1.4"/>
+    <line x1="612" y1="252" x2="612" y2="560" stroke="#000" stroke-width="1.4"/>
+    <line x1="612" y1="560" x2="620" y2="560" stroke="#000" stroke-width="1.4" marker-end="url(#crow)"/>
+    <text x="605" y="500" text-anchor="end" class="tiny">1 : N</text>
+
+    <line x1="745" y1="688" x2="745" y2="740" stroke="#000" stroke-width="1.4" marker-start="url(#one)" marker-end="url(#crow)"/>
+    <text x="755" y="720" class="tiny">1 : N</text>
+
+    <line x1="870" y1="600" x2="885" y2="600" stroke="#000" stroke-width="1.4"/>
+    <line x1="885" y1="600" x2="885" y2="800" stroke="#000" stroke-width="1.4"/>
+    <text x="893" y="700" class="tiny">1 : N</text>
+
+    <line x1="1430" y1="270" x2="1465" y2="270" stroke="#000" stroke-width="1.4"/>
+    <line x1="1465" y1="270" x2="1465" y2="800" stroke="#000" stroke-width="1.4"/>
+    <line x1="1465" y1="800" x2="1150" y2="800" stroke="#000" stroke-width="1.4" marker-end="url(#crow)"/>
+    <text x="1457" y="560" text-anchor="end" class="tiny">1 : N</text>
+
+    <line x1="1180" y1="282" x2="1160" y2="282" stroke="#000" stroke-width="1.4"/>
+    <line x1="1160" y1="282" x2="1160" y2="790" stroke="#000" stroke-width="1.4"/>
+    <line x1="1160" y1="790" x2="250" y2="790" stroke="#000" stroke-width="1.4" marker-end="url(#crow)"/>
+    
+
+    <line x1="135" y1="920" x2="135" y2="960" stroke="#000" stroke-width="1.4" marker-start="url(#one)" marker-end="url(#crow)"/>
+    <text x="145" y="944" class="tiny">1 : N</text>
+
+    <line x1="1180" y1="290" x2="455" y2="290" stroke="#000" stroke-width="1.4"/>
+    <line x1="455" y1="290" x2="455" y2="960" stroke="#000" stroke-width="1.4" marker-end="url(#crow)"/>
+    <text x="463" y="900" class="tiny">1 : N</text>
+
+    <line x1="1180" y1="300" x2="1090" y2="300" stroke="#000" stroke-width="1.4"/>
+    <line x1="1090" y1="300" x2="1090" y2="960" stroke="#000" stroke-width="1.4" marker-end="url(#crow)"/>
+    <text x="1082" y="700" text-anchor="end" class="tiny">1 : N</text>
+
+    <line x1="1180" y1="150" x2="585" y2="150" stroke="#000" stroke-width="1.4"/>
+    <line x1="585" y1="150" x2="585" y2="740" stroke="#000" stroke-width="1.4" marker-end="url(#crow)"/>
+    <text x="593" y="420" class="tiny">1 : N</text>
+
+    <!-- legend -->
+    <g>
+      <rect x="900" y="1140" width="530" height="100" fill="none" stroke="#999" stroke-width="1"/>
+      <text x="914" y="1162" class="tiny bold">Legend</text>
+      <text x="914" y="1182" class="tiny">PK — primary key (underlined)   FK — foreign key</text>
+      <line x1="914" y1="1204" x2="984" y2="1204" stroke="#000" stroke-width="1.4" marker-start="url(#one)" marker-end="url(#crow)"/>
+      <text x="996" y="1208" class="tiny">one-to-many (1 : N)</text>
+      <text x="914" y="1230" class="tiny">Cascading deletes are applied to dependent child records (Prisma onDelete).</text>
+    </g>
+  </svg>
+</div>
+</body></html>

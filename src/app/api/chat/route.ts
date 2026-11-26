@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "You are not enrolled in any course yet. Contact the administrator.",
+          "You are not enrolled in any course yet. Please select your courses first.",
       },
       { status: 403 },
     );

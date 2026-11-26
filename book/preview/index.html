@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>AI Study Coach App — Project Book</title>
+<style>
+  body { margin:0; background:#f4f4f4; font-family: "Times New Roman", serif; color:#111; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color:#555; font-size: 14px; margin-bottom: 22px; }
+  .card { background:#fff; border:1px solid #ccc; padding:14px 16px; margin-bottom:18px; }
+  .card h2 { font-size:15px; margin:0 0 6px; letter-spacing:.4px; text-transform:uppercase; color:#333; }
+  .card p { font-size:13.5px; line-height:1.55; margin:6px 0 0; }
+  .grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:18px; }
+  figure { background:#fff; border:1px solid #ccc; padding:10px; margin:0; }
+  figure img { width:100%; display:block; border:1px solid #eee; }
+  figcaption { font-size:12.5px; color:#333; padding-top:8px; line-height:1.45; }
+  figcaption b { display:block; margin-bottom:2px; }
+  .note { background:#fff8e1; border:1px solid #e2c96b; }
+  code { font-family: Consolas, monospace; font-size:12.5px; }
+  ul { font-size:13.5px; line-height:1.6; margin:6px 0 0 18px; padding:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI Study Coach App — Final-Year Project Book</h1>
+  <div class="sub">Working preview · documents under construction · inspected from the running system in <code>D:/campany/Coach</code></div>
+
+  <div class="card note">
+    <h2>Where the work stands</h2>
+    <p>The complete system has been inspected (16 database tables, 12 application areas, 26 API route files, the retrieval-augmented AI layer and the admin module). The six required diagrams are finished and are shown below. The Word document itself is being assembled next: cover page, preliminary pages, seven chapters, references and appendices, with these diagrams and the screenshots from <code>doc/</code> and <code>screenshots/</code> embedded at the right figure numbers.</p>
+  </div>
+
+  <div class="grid">
+    <figure>
+      <img src="/figures/fig-4-1-context.png" alt="Context diagram">
+      <figcaption><b>Figure 4.1 — System Context Diagram</b>Student, Administrator and the AI language model exchange data with the system; file storage and course material are the remaining external interfaces.</figcaption>
+    </figure>
+    <figure>
+      <img src="/figures/fig-4-2-dfd.png" alt="Data flow diagram">
+      <figcaption><b>Figure 4.2 — Level 0 Data Flow Diagram</b>Seven numbered processes over nine data stores, matching the tables that actually exist in PostgreSQL.</figcaption>
+    </figure>
+    <figure>
+      <img src="/figures/fig-4-3-student-usecase.png" alt="Student use case diagram">
+      <figcaption><b>Figure 4.3 — Student Use Case Diagram</b>Nineteen student use cases grouped by authentication, materials, AI coach, quizzes and planning.</figcaption>
+    </figure>
+    <figure>
+      <img src="/figures/fig-4-4-admin-usecase.png" alt="Administrator use case diagram">
+      <figcaption><b>Figure 4.4 — Administrator Use Case Diagram</b>Twenty administrative use cases, from account control to audit review and AI service status.</figcaption>
+    </figure>
+    <figure>
+      <img src="/figures/fig-4-5-activity.png" alt="Activity diagram">
+      <figcaption><b>Figure 4.5 — Activity Diagram</b>The retrieval-augmented answering workflow with its decisions and offline fallback.</figcaption>
+    </figure>
+    <figure>
+      <img src="/figures/fig-4-6-erd.png" alt="Entity relationship diagram">
+      <figcaption><b>Figure 4.6 — Entity Relationship Diagram</b>All sixteen relations, key attributes and one-to-many relationships.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Project schedule</h2>
+    <figure style="border:0;padding:0">
+      <img src="/figures/fig-1-1-gantt.png" alt="Gantt chart">
+      <figcaption><b>Figure 1.1 — Project Plan Schedule (Gantt Chart)</b>The schedule supplied by the student, reproduced unchanged for Section 1.8 of Chapter One.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card note">
+    <h2>Two things only you can confirm</h2>
+    <ul>
+      <li><b>Submission date</b> — left off the cover page as instructed; tell me the date and I will set it.</li>
+      <li><b>Declaration and acknowledgement</b> — drafted in a neutral voice; the supervisor's name and the year of submission still need your confirmation.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
