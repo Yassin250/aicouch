@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { BrandLockup, BrandMark } from "@/components/brand";
+import { NotificationBell } from "@/components/notification-bell";
 import { cn, initials } from "@/lib/utils";
 
 type NavItem = {
@@ -280,6 +281,11 @@ export function AppShell({
           </div>
 
           <div className="ml-auto flex items-center gap-2">
+            {/* In-app notification centre: study reminders that fell due while
+                the student was on any page. Students only — an administrator
+                has no study reminders. */}
+            {user.role === "STUDENT" ? <NotificationBell /> : null}
+
             {user.role === "STUDENT" ? (
               <Link
                 href="/assistant"

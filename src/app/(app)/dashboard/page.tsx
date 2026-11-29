@@ -5,6 +5,7 @@ import {
   BookOpen,
   CalendarClock,
   CalendarDays,
+  Clock,
   FileText,
   ListChecks,
   MessageSquare,
@@ -18,9 +19,13 @@ import {
 import { requireStudent } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getAccessibleCourses } from "@/lib/courses";
+import { getReminderStatus } from "@/lib/reminder-state";
+import { settleActivities } from "@/lib/study-activity-server";
+import { formatStudyTime } from "@/lib/study-timer";
 import { isAiConfigured } from "@/lib/ai/gemini";
 import { RecommendationList } from "@/components/recommendation-list";
 import { DeadlineDialog, DeadlineList } from "@/components/deadlines";
+
 import { cn, formatDate, relativeTime, truncate } from "@/lib/utils";
 
 export const metadata = { title: "Dashboard" };
@@ -45,7 +50,8 @@ export default async function DashboardPage() {
   }
   const courseIds = courses.map((course) => course.id);
 
-  const startOfToday = new Date();
+  const now = new Date();
+  const startOfToday = new Date(now);
   startOfToday.setHours(0, 0, 0, 0);
 
   const endOfToday = new Date(startOfToday);
@@ -57,6 +63,7 @@ export default async function DashboardPage() {
     materialCount,
     summaryCount,
     attempts,
+    studyActivities,
     todayTasks,
     upcomingTasks,
     recentAttempts,
@@ -100,6 +107,18 @@ export default async function DashboardPage() {
     db.quizAttempt.findMany({
       where: { studentId: user.id, completedAt: { not: null } },
       select: { score: true, total: true },
+    }),
+    // Every activity, so the total can be settled the same way the planner
+    // settles it. Only `actualMinutes` is summed — never `durationMinutes`.
+    db.studyActivity.findMany({
+      where: { plan: { studentId: user.id } },
+      select: {
+        id: true,
+        status: true,
+        actualMinutes: true,
+        timerRunning: true,
+        startedAt: true,
+      },
     }),
     db.studyActivity.findMany({
       where: {
@@ -163,6 +182,14 @@ export default async function DashboardPage() {
       )
     : 0;
 
+  // Bank any abandoned timer run before summing, so the number here is the same
+  // number the planner shows for the same sessions.
+  const settled = await settleActivities(studyActivities, now.getTime());
+  const totalMinutes = settled.reduce(
+    (sum, activity) => sum + (activity.actualMinutes ?? 0),
+    0,
+  );
+
   const stats = [
     {
       label: "Enrolled courses",
@@ -175,6 +202,12 @@ export default async function DashboardPage() {
       value: materialCount,
       icon: FileText,
       hint: `${summaryCount} summarised`,
+    },
+    {
+      label: "Time studied",
+      value: formatStudyTime(totalMinutes),
+      icon: Clock,
+      hint: totalMinutes ? "recorded by your timer" : "start a timer to track",
     },
     {
       label: "Quizzes taken",
@@ -240,9 +273,11 @@ export default async function DashboardPage() {
                   <Icon size={18} strokeWidth={2.2} />
                 </span>
               </div>
-              <div className="mt-3.5 text-[34px] leading-none font-bold tracking-tight tabular-nums text-ink">
-                {stat.value}
-              </div>
+            <div className="mt-3.5 text-[34px] leading-none font-bold tracking-tight tabular-nums text-ink"
+              data-testid={stat.label === "Time studied" ? "dashboard-time-studied" : undefined}
+            >
+              {stat.value}
+            </div>
               <div className="mt-2.5 text-[12.5px] font-medium text-muted">{stat.hint}</div>
             </div>
           );
@@ -502,26 +537,60 @@ export default async function DashboardPage() {
 
             {todayTasks.length ? (
               <ul className="divide-y divide-line">
-                {todayTasks.map((activity) => (
-                  <li
-                    key={activity.id}
-                    className="flex items-start gap-2.5 px-4 py-2.5"
-                  >
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-[12.5px] font-medium text-ink">
-                        {activity.title}
+                {todayTasks.map((activity) => {
+                  // Derived from the same rule as the planner card, so the two
+                  // screens can never disagree about what is due right now.
+                  const reminder = getReminderStatus(
+                    {
+                      scheduledFor: activity.scheduledFor,
+                      status: activity.status,
+                      reminderEnabled: activity.reminderEnabled,
+                      reminderAt: activity.reminderAt?.toISOString() ?? null,
+                      reminderNotified: activity.reminderNotified,
+                    },
+                    now,
+                  );
+
+                  return (
+                    <li
+                      key={activity.id}
+                      data-testid={`today-task-${activity.id}`}
+                      data-reminder-state={reminder.card.toLowerCase()}
+                      className={cn(
+                        "flex items-start gap-2.5 px-4 py-2.5",
+                        reminder.card === "DUE_NOW" && "bg-brand-soft/40",
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "mt-1 h-1.5 w-1.5 shrink-0 rounded-full",
+                          reminder.card === "DUE_NOW" ? "bg-brand" : "bg-sage",
+                        )}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-[12.5px] font-medium text-ink">
+                          {activity.title}
+                        </div>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[10.5px] text-muted">
+                          <span>
+                            {new Date(activity.scheduledFor).toLocaleTimeString(
+                              "en-GB",
+                              { hour: "2-digit", minute: "2-digit" },
+                            )}{" "}
+                            · {activity.durationMinutes} min
+                          </span>
+                          {reminder.reminderDue ? (
+                            <span className="rounded border border-brand-ring bg-brand-soft px-1.5 py-0.5 font-semibold text-brand-dark">
+                              {reminder.minutesLate > 0
+                                ? `Reminder ${reminder.minutesLate} min ago`
+                                : "Reminder due now"}
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
-                      <div className="mt-0.5 text-[10.5px] text-muted">
-                        {new Date(activity.scheduledFor).toLocaleTimeString(
-                          "en-GB",
-                          { hour: "2-digit", minute: "2-digit" },
-                        )}{" "}
-                        · {activity.durationMinutes} min
-                      </div>
-                    </div>
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <div className="px-4 py-6 text-center">

@@ -21,17 +21,21 @@ describe("Feature 2: Allow New Students to Select Their Own Courses", () => {
       where: { email: "course-select-test@mku.ac.rw" },
     });
 
-    bbictProgramme = await db.programme.findFirst({
+    const bbict = await db.programme.findFirst({
       where: { code: "BBICT" },
       include: { courses: true },
     });
-    csProgramme = await db.programme.findFirst({
+    const cs = await db.programme.findFirst({
       where: { code: "BSC-CS" },
       include: { courses: true },
     });
 
-    assert.ok(bbictProgramme, "BBICT programme must exist");
-    assert.ok(csProgramme, "BSC-CS programme must exist");
+    assert.ok(bbict, "BBICT programme must exist");
+    assert.ok(cs, "BSC-CS programme must exist");
+
+    bbictProgramme = bbict;
+    csProgramme = cs;
+
     assert.ok(bbictProgramme.courses.length >= 2, "BBICT should have at least 2 courses");
     assert.ok(csProgramme.courses.length >= 1, "BSC-CS should have at least 1 course");
 

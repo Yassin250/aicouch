@@ -36,16 +36,18 @@ model User {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
-  programme       Programme?       @relation(fields: [programmeId], references: [id])
-  enrollments     Enrollment[]
-  uploadedDocs    Document[]       @relation("DocumentUploader")
-  chatSessions    ChatSession[]
-  createdQuizzes  Quiz[]           @relation("QuizAuthor")
-  quizAttempts    QuizAttempt[]
-  studyPlans      StudyPlan[]
-  recommendations Recommendation[]
-  deadlines       Deadline[]
-  events          SystemEvent[]
+  programme         Programme?         @relation(fields: [programmeId], references: [id])
+  enrollments       Enrollment[]
+  uploadedDocs      Document[]         @relation("DocumentUploader")
+  chatSessions      ChatSession[]
+  createdQuizzes    Quiz[]             @relation("QuizAuthor")
+  quizAttempts      QuizAttempt[]
+  studyPlans        StudyPlan[]
+  recommendations   Recommendation[]
+  deadlines         Deadline[]
+  events            SystemEvent[]
+  pushSubscriptions PushSubscription[]
+  notifications     Notification[]
 
   @@index([programmeId])
   @@index([role])
@@ -244,19 +246,116 @@ model StudyPlan {
 }
 
 model StudyActivity {
-  id              String    @id @default(cuid())
-  planId          String
-  courseId        String?
-  title           String
-  scheduledFor    DateTime
-  durationMinutes Int       @default(60)
-  status          String    @default("PENDING")
-  completedAt     DateTime?
+  id                     String    @id @default(cuid())
+  planId                 String
+  courseId               String?
+  title                  String
+  scheduledFor           DateTime
+  durationMinutes        Int       @default(60)
+  status                 String    @default("PENDING")
+  completedAt            DateTime?
+  /// Reminder feature. `reminderAt` is the date/time the reminder is due.
+  ///
+  /// Delivery is exactly-once, and the two flags mean different things:
+  ///  - `reminderClaimedAt` is written by whichever scheduler cycle won the row.
+  ///    It is the concurrency guard: only the cycle that flipped this from NULL
+  ///    may send, and it expires so a crashed cycle can be retried.
+  ///  - `reminderNotified` means the reminder was accepted by the push service.
+  ///    It is only set after delivery succeeds, never before.
+  ///  - `reminderLastNotifiedAt` is set whenever the reminder reaches the
+  ///    student by any channel, including the open tab. A device that cannot
+  ///    show our own banner retries exactly once more rather than forever.
+  /// Per-device delivery (so a laptop and a phone each get one copy) lives in
+  /// ReminderDelivery below.
+  reminderEnabled        Boolean   @default(false)
+  reminderAt             DateTime?
+  reminderNotified       Boolean   @default(false)
+  reminderClaimedAt      DateTime?
+  reminderLastNotifiedAt DateTime?
 
-  plan   StudyPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
-  course Course?   @relation(fields: [courseId], references: [id])
+  /// Study timer feature. Tracks actual time studied vs planned duration.
+  actualMinutes Int       @default(0)
+  startedAt     DateTime?
+  timerRunning  Boolean   @default(false)
+
+  plan          StudyPlan          @relation(fields: [planId], references: [id], onDelete: Cascade)
+  course        Course?            @relation(fields: [courseId], references: [id])
+  deliveries    ReminderDelivery[]
+  notifications Notification[]
 
   @@index([planId])
+  @@index([reminderAt])
+  @@index([reminderEnabled, reminderNotified])
+}
+
+/// One row per reminder that was actually shown on one browser.
+///
+/// Web Push and the in-tab notifier both write here, and both read it before
+/// showing anything, so a reminder appears once per device instead of once per
+/// account. The endpoint is the browser's push endpoint, or a stable per-tab
+/// key when the device has no push subscription.
+model ReminderDelivery {
+  id         String   @id @default(cuid())
+  activityId String
+  endpoint   String
+  createdAt  DateTime @default(now())
+
+  activity StudyActivity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@unique([activityId, endpoint])
+  @@index([endpoint])
+}
+
+/// One row per in-app notification shown in the notification centre (the bell
+/// in the top bar).
+///
+/// Why this is a table and not just the reminder flags: the bell has to show
+/// what was raised while the student was on another page, survive a refresh and
+/// a logout, and keep a read/unread state. The reminder flags on StudyActivity
+/// say whether a reminder was *delivered*; they cannot say whether the student
+/// has *read* it, and a new reminder overwrites them.
+///
+/// De-duplication is the unique key: one notification per activity per kind.
+/// Rows are created with skipDuplicates, so two poll ticks - or the Web Push
+/// scheduler and the open tab - cannot raise the same reminder twice.
+model Notification {
+  id         String    @id @default(cuid())
+  studentId  String
+  /// STUDY_REMINDER | SYSTEM
+  kind       String    @default("STUDY_REMINDER")
+  title      String
+  body       String
+  /// Where clicking the notification takes the student.
+  href       String?
+  /// The study session this notification is about, when it is about one.
+  activityId String?
+  readAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  student  User           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  activity StudyActivity? @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  /// One notification per session per kind - the de-duplication guard.
+  @@unique([activityId, kind])
+  @@index([studentId, readAt])
+  @@index([studentId, createdAt])
+}
+
+/// A browser push subscription for a student. Used to deliver study reminders
+/// even when the browser tab is closed (Web Push). Only the VAPID public key
+/// is exposed to the frontend; the private key never leaves the server.
+model PushSubscription {
+  id        String   @id @default(cuid())
+  studentId String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
 }
 
 model Recommendation {

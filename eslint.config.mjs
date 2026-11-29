@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone CommonJS helper scripts, generated document tooling and
+    // one-off browser automation are not part of the Next.js app bundle.
+    "scripts/**",
+    "book/**",
   ]),
 ]);
 

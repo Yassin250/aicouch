@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Clock, Loader2, Trash2 } from "lucide-react";
+import { Bell, Check, Clock, Loader2, Trash2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { formatDateTime } from "@/lib/utils";
+import { ReminderDialog } from "@/components/reminder-dialog";
+import { announceDataChanged } from "@/components/planner-auto-refresh";
 
 type Activity = {
   id: string;
@@ -13,6 +16,9 @@ type Activity = {
   durationMinutes: number;
   status: string;
   courseCode?: string | null;
+  reminderEnabled?: boolean;
+  reminderAt?: string | null;
+  reminderNotified?: boolean;
 };
 
 function startOfDay(date: Date) {
@@ -41,12 +47,67 @@ function dayLabel(date: Date) {
   });
 }
 
+function ReminderButton({
+  activity,
+  open,
+  setOpen,
+  onChange,
+}: {
+  activity: Activity;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  onChange: () => void;
+}) {
+  const title =
+    activity.reminderEnabled && activity.reminderAt
+      ? `Reminder set for ${formatDateTime(new Date(activity.reminderAt))}`
+      : "Set a study reminder";
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        title={title}
+        className="rounded-md p-1.5 text-muted transition-colors hover:bg-surface-muted"
+      >
+        {activity.reminderEnabled ? (
+          <Bell size={13} className="text-brand" />
+        ) : (
+          <Bell size={13} />
+        )}
+      </button>
+      <ReminderDialog
+        activity={{
+          id: activity.id,
+          title: activity.title,
+          status: activity.status,
+          reminderEnabled: activity.reminderEnabled ?? false,
+          reminderAt: activity.reminderAt ?? null,
+          reminderNotified: activity.reminderNotified ?? false,
+        }}
+        open={open}
+        onClose={() => setOpen(false)}
+        onChange={onChange}
+      />
+    </>
+  );
+}
+
 export function ActivityList({ activities }: { activities: Activity[] }) {
   const router = useRouter();
   const [items, setItems] = useState(activities);
+  const [now, setNow] = useState(new Date());
   const [pendingId, setPendingId] = useState<string | null>(null);
+  const [dialogId, setDialogId] = useState<string | null>(null);
 
-  useEffect(() => setItems(activities), [activities]);
+  // Keep the current date updated so overdue detection stays live.
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setNow(new Date());
+    }, 60_000);
+    return () => clearInterval(interval);
+  }, []);
 
   async function toggle(activity: Activity) {
     const nextStatus = activity.status === "DONE" ? "PENDING" : "DONE";
@@ -62,13 +123,17 @@ export function ActivityList({ activities }: { activities: Activity[] }) {
       const response = await fetch(`/api/activities/${activity.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
+        // Status only. The server banks any running session's time itself and
+        // leaves an already-saved total untouched.
         body: JSON.stringify({ status: nextStatus }),
       });
 
       if (!response.ok) {
         setItems(activities);
       } else {
-        router.refresh();
+        // Completing a session changes the dashboard's completed count; it must
+        // not, on its own, change study time.
+        announceDataChanged();
       }
     } catch {
       setItems(activities);
@@ -91,7 +156,7 @@ export function ActivityList({ activities }: { activities: Activity[] }) {
     else groups.push({ key, date, items: [activity] });
   }
 
-  const today = startOfDay(new Date());
+  const today = startOfDay(now);
 
   return (
     <ul className="space-y-3">
@@ -112,17 +177,22 @@ export function ActivityList({ activities }: { activities: Activity[] }) {
 
               return (
                 <li key={activity.id}>
-                  <button
+                  <div
                     onClick={() => toggle(activity)}
-                    disabled={pendingId === activity.id}
                     className={cn(
-                      "flex w-full items-start gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-colors",
+                      "flex w-full items-start gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-colors cursor-pointer",
                       done
                         ? "border-emerald-soft bg-emerald-soft/50"
                         : "border-line bg-surface hover:bg-surface-muted",
                     )}
                   >
-                    <span
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggle(activity);
+                      }}
+                      disabled={pendingId === activity.id}
                       className={cn(
                         "mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border transition-colors",
                         done
@@ -135,9 +205,9 @@ export function ActivityList({ activities }: { activities: Activity[] }) {
                       ) : done ? (
                         <Check size={11} strokeWidth={3} />
                       ) : null}
-                    </span>
+                    </button>
 
-                    <span className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1">
                       <span
                         className={cn(
                           "block text-[12.5px] leading-snug font-medium",
@@ -154,14 +224,40 @@ export function ActivityList({ activities }: { activities: Activity[] }) {
                         {activity.courseCode ? (
                           <span className="font-mono">{activity.courseCode}</span>
                         ) : null}
+                        {activity.reminderEnabled ? (
+                          <>
+                            <span className="inline-flex items-center gap-1">
+                              <Bell size={9} className="text-brand" />
+                              Reminder:{activity.reminderAt
+                                ? ` ${formatDateTime(
+                                    new Date(activity.reminderAt),
+                                  )}`
+                                : ""}
+                            </span>
+                            <span className="chip border-brand-ring bg-brand-soft font-mono text-[9px] text-brand-dark">
+                              Reminder
+                            </span>
+                          </>
+                        ) : null}
                         {overdue ? (
                           <span className="chip border-amber-soft bg-amber-soft text-[9px] text-amber">
                             Overdue
                           </span>
                         ) : null}
                       </span>
-                    </span>
-                  </button>
+                    </div>
+
+                    <div className="flex items-center gap-1 ml-2">
+                      <ReminderButton
+                        activity={activity}
+                        open={dialogId === activity.id}
+                        setOpen={(open) =>
+                          setDialogId(open ? activity.id : null)
+                        }
+                        onChange={() => router.refresh()}
+                      />
+                    </div>
+                  </div>
                 </li>
               );
             })}
